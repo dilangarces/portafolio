@@ -110,7 +110,7 @@ Son mediciones locales en Chrome con la conexión simulada, a 1440 × 860. En l�
 | Revisión en Chrome, en tamaño de computador y de celular | Listo |
 | Rockey con la voz | Funciona en Chrome de computador. En los demás se ve el video |
 | Foto definitiva de Sobre mí | Pendiente |
-| Juego de Orquesta | Se abre desde su página, en computador. Las pistas de la canción van en silencio hasta tener el permiso |
+| Juego de Orquesta | Se abre desde su página, en computador. La canción suena con el reproductor de SoundCloud de sus intérpretes; las pistas por instrumento van en silencio hasta tener el permiso |
 | Celular real, Safari y Firefox | Falta probar |
 | Publicación en dilangarces.com | Listo |
 
