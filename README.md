@@ -110,7 +110,7 @@ Son mediciones locales en Chrome con la conexión simulada, a 1440 × 860. En l�
 | Revisión en Chrome, en tamaño de computador y de celular | Listo |
 | Rockey con la voz | Funciona en Chrome de computador. En los demás se ve el video |
 | Foto definitiva de Sobre mí | Pendiente |
-| Sonido de Orquesta | Espera el permiso de la canción |
+| Juego de Orquesta | Se abre desde su página, en computador. Las pistas de la canción van en silencio hasta tener el permiso |
 | Celular real, Safari y Firefox | Falta probar |
 | Publicación en dilangarces.com | Pendiente |
 
@@ -152,8 +152,7 @@ Las pistas están fuera de git, en `src/proyectos/orquesta/sonido-pendiente/`. C
 
 1. Guarda una copia de lo que hay hoy en el hosting. Si existe un archivo oculto `.htaccess`, se combina con el nuevo, no se reemplaza.
 2. Sube todo el contenido de `dist/` a la raíz del dominio, con los archivos ocultos.
-3. No borres `in/` ni `portfolio/`: ahí siguen otra página y el juego de Orquesta.
-4. Revisa el inicio, los cuatro proyectos, Rockey con micrófono, `/portfolio/orquesta/` e `/in/`.
+3. Revisa el inicio, los cuatro proyectos, Rockey con micrófono y `/orquesta/juego/`.
 
 </details>
 
