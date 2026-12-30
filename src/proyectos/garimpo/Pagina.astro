@@ -4,12 +4,13 @@ import Datos from "../../partes/Datos.astro";
 import { CLAROS } from "./claros.js";
 import { M } from "./medios.js";
 ---
+<link rel="preload" as="image" type="image/avif" href={M["selva-1600"]} fetchpriority="high">
 <section class="vuelo portada">
   <div class="esc">
     <canvas aria-hidden="true"></canvas>
     <h1>Garimpo</h1>
     <p class="baja">Bajo las nubes hay algo que no debería estar ahí. Baja.</p>
-    <div class="claros">{CLAROS.map((c, i) => <button type="button" data-i={i} style={`left:${c.x}%;top:${c.y}%;--t:${c.t}`} aria-label={`Entrar en la foto ${i + 1}: ${c.mina} es mina`}><img src={M[c.n]} alt="" width="1280" height="720"><img class="rx" src={M[c.n + "-rayosx"]} alt="" width="1280" height="720"></button>)}</div>
+    <div class="claros">{CLAROS.map((c, i) => <button type="button" data-i={i} style={`left:${c.x}%;top:${c.y}%;--t:${c.t}`} aria-label={`Entrar en la foto ${i + 1}: ${c.mina} es mina`}><img src={M[c.n]} alt="" width="1280" height="720" fetchpriority="low"><img class="rx" src={M[c.n + "-rayosx"]} alt="" width="1280" height="720" fetchpriority="low"></button>)}</div>
     <p class="guia">Entra en un claro</p>
     <div class="dentro" hidden>
       <input type="range" min="0" max="1000" value="0" aria-label="Rayos X: cuánto de la foto se revisa">

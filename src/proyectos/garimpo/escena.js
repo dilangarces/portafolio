@@ -25,14 +25,16 @@ const vacio = document.createElement("canvas"); vacio.width = vacio.height = 4;
 let selva;
 const medir = ritmo(k => gl?.escala(k));
 const foto = n => cargaImagen(M[n]);
-// primero la versión liviana; en pantallas grandes se cambia por la de 3840 px apenas llega
-foto("selva-m").then(async s => {
+// Primero llega la selva liviana. Después se cambia por la que pide la pantalla: 2560 px, o 3840 px si es grande o retina.
+const pide = Math.max(innerWidth, innerHeight * 16 / 9) * Math.min(devicePixelRatio || 1, 2) * (innerWidth < 820 ? .5 : 1);
+const nitida = pide > 2300 ? "selva-3840" : pide > 1300 ? "selva-2560" : "";
+foto("selva-1600").catch(() => foto("selva-1600-respaldo")).then(async s => {
   selva = s;
   gl = pantallaGL(c, FRAG_VUELO, 1);
-  if (!gl) { esc.style.background = `url(${M["selva-m"]}) center/cover`; return; }
+  if (!gl) { esc.style.background = `url(${s.src}) center/cover`; return; }
   gl.textura("F", 0, s); gl.textura("M", 1, vacio);
-  if (innerWidth * Math.min(devicePixelRatio || 1, 2) < 1300) return;
-  const g = await foto("selva"); await g.decode?.().catch(() => {}); selva = g;
+  if (!nitida || navigator.connection?.saveData) return;
+  const g = await foto(nitida).catch(() => null); if (!g) return; await g.decode?.().catch(() => {}); selva = g;
   if (dentro < 0 && !tapando) gl.textura("F", 0, g);
 });
 const espera = ms => new Promise(k => setTimeout(k, quieto ? 0 : ms));
