@@ -16,7 +16,7 @@ $$("button", pr).forEach(b => b.onclick = () => metodo(+b.dataset.i)); metodo(0)
 
 /* Escena */
 const sec = $(".vuelo"), c = $("canvas", sec), esc = $(".esc", sec), h1 = $("h1", sec), baja = $(".baja", sec), guia = $(".guia", sec), claros = $(".claros", sec), bots = $$(".claros button", sec);
-const den = $(".dentro", sec), rango = $("input", den), mango = $(".mango", den);
+const den = $(".dentro", sec), zona = $(".zona", den), rango = $("input", den), mango = $(".mango", den);
 const cur = { x: 0, y: 0, sx: 0, sy: 0 };
 let dentro = -1, nube = 0, nubeMeta = 0, franja = 1, linea = 0, lineaMeta = 0, tapando = false, gl = null, hayFoto = 0;
 const mover = e => { cur.x = e.clientX / innerWidth * 2 - 1; cur.y = e.clientY / innerHeight * 2 - 1; };
@@ -57,6 +57,14 @@ bots.forEach((b, i) => b.onclick = () => { ultimo = i; cruza(i); });
 $(".sale", den).onclick = () => cruza(-1);
 $(".otra", den).onclick = () => cruza(ultimo = (dentro + 1) % CLAROS.length);
 rango.oninput = () => lineaMeta = rango.value / 1000;
+// Se arrastra desde cualquier punto de la foto. Safari en iPhone solo mueve un control "range" si se toca su botón exacto, y aquí es invisible.
+let agarre = null;
+const lleva = e => { rango.value = Math.min(1, Math.max(0, agarre.valor + (e.clientX - agarre.x) / zona.clientWidth)) * 1000; lineaMeta = linea = rango.value / 1000; };
+const salta = e => { rango.value = e.clientX / zona.clientWidth * 1000; lineaMeta = rango.value / 1000; };
+zona.onpointerdown = e => { if (e.button) return; zona.setPointerCapture(e.pointerId); agarre = { x: e.clientX, valor: rango.value / 1000, movio: false }; if (e.pointerType === "mouse") { salta(e); agarre.valor = lineaMeta; } };
+zona.onpointermove = e => { if (!agarre || !agarre.movio && Math.abs(e.clientX - agarre.x) < 4) return; agarre.movio = true; lleva(e); };
+zona.onpointerup = e => { if (agarre && !agarre.movio) salta(e); agarre = null; rango.focus({ preventScroll: true }); };
+zona.onpointercancel = () => agarre = null;
 bucle(sec, t => {
   const P = recorrido(sec); medir(t);
   document.body.classList.toggle("en-escena", scrollY < sec.offsetHeight - 80);
