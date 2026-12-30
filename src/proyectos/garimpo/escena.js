@@ -25,10 +25,11 @@ const vacio = document.createElement("canvas"); vacio.width = vacio.height = 4;
 let selva;
 const medir = ritmo(k => gl?.escala(k));
 const foto = n => cargaImagen(M[n]);
-foto("selva").then(s => {
+// primero la versión liviana; en pantallas grandes se cambia por la de 3840 px apenas llega
+foto("selva-m").then(async s => {
   selva = s;
-  gl = pantallaGL(c, FRAG_VUELO, .85);
-  if (!gl) { esc.style.background = `url(${M.selva}) center/cover`; return; }
+  gl = pantallaGL(c, FRAG_VUELO, 1);
+  if (!gl) { esc.style.background = `url(${M["selva-m"]}) center/cover`; return; }
   gl.textura("F", 0, s); gl.textura("M", 1, vacio);
 });
 const espera = ms => new Promise(k => setTimeout(k, quieto ? 0 : ms));
