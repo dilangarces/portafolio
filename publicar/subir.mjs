@@ -56,6 +56,7 @@ async function limpiarCache(rutas) {
 
 const locales = await archivosLocales().catch(() => ({}));
 if (!locales["index.html"]) alto("falta el sitio construido en dist. Ejecuta antes npm run build.");
+if (ENSAYO && !FTP_SERVIDOR && !FTP_USUARIO && !FTP_CLAVE) { console.log("Ensayo: aún no hay secretos de FTP, no se probó la conexión."); process.exit(0); }
 if (!FTP_SERVIDOR || !FTP_USUARIO || !FTP_CLAVE) alto("faltan los secretos FTP_SERVIDOR, FTP_USUARIO y FTP_CLAVE en GitHub.");
 
 let ftp;
@@ -86,6 +87,11 @@ try {
 
   // La cuenta debe abrir directamente la carpeta del sitio y ninguna otra.
   const nombres = (await ftp.list("/")).map((e) => e.name);
+  if (ENSAYO) {
+    console.log(`La cuenta ve: ${nombres.join(", ")}`);
+    const arriba = await ftp.list("/..").then((l) => l.map((e) => e.name), () => []);
+    console.log(arriba.some((n) => !nombres.includes(n)) ? `ATENCIÓN, también ve fuera de su carpeta: ${arriba.join(", ")}` : "No puede salir de su carpeta.");
+  }
   if (!carpetaCorrecta.archivos.every((n) => nombres.includes(n)) || !(await leer(`/${carpetaCorrecta.archivoConTexto}`)).includes(carpetaCorrecta.texto))
     alto("la cuenta FTP no abre la carpeta de este sitio. Revisa el directorio de la cuenta en cPanel.");
 

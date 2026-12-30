@@ -1,6 +1,6 @@
 name: Publicar el sitio
 
-# Cada cambio se construye para comprobar que no hay errores.
+# Cada cambio se construye y prueba la conexión, sin cambiar nada en el hosting.
 # Solo lo que llega a main se sube a dilangarces.com.
 on:
   push:
@@ -28,9 +28,8 @@ jobs:
       - run: npm ci
       - name: Construir el sitio
         run: npm run build
-      - name: Subir los archivos que cambiaron
-        if: github.ref == 'refs/heads/main'
-        run: node publicar/subir.mjs
+      - name: ${{ github.ref == 'refs/heads/main' && 'Subir los archivos que cambiaron' || 'Probar la conexión, sin cambiar nada' }}
+        run: node publicar/subir.mjs ${{ github.ref != 'refs/heads/main' && '--ensayo' || '' }}
         env:
           FTP_SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
           FTP_USUARIO: ${{ secrets.FTP_USUARIO }}
