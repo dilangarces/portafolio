@@ -14,6 +14,8 @@ if [ "$1" != "--ensayo" ]; then
 fi
 
 FTP_USUARIO=$(security find-generic-password -s portafolio-ftp 2>/dev/null | sed -n 's/^ *"acct"<blob>="\(.*\)"$/\1/p')
+# cPanel distingue mayúsculas; git config portafolio.ftpusuario corrige el usuario del llavero.
+[ -z "$FTP_USUARIO" ] || FTP_USUARIO=$(git config --get portafolio.ftpusuario || echo "$FTP_USUARIO")
 [ -n "$FTP_USUARIO" ] || { echo 'Falta la clave en el llavero (elemento "portafolio-ftp").'; exit 1; }
 npm run build
 FTP_CLAVE=$(security find-generic-password -s portafolio-ftp -w)
