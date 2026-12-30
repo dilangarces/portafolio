@@ -69,7 +69,7 @@ async function conectar() {
 async function conReintento(accion) {
   for (let intento = 1; ; intento++) {
     try { return await accion(); } catch (e) {
-      if (intento === 3) throw e;
+      if (intento === 3 || e.code === 530) throw e; // 530: usuario o clave rechazados
       console.log(`Reintento ${intento}: ${e.message}`);
       await new Promise((r) => setTimeout(r, 3000 * intento));
       await conectar();
