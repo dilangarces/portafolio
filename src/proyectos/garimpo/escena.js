@@ -18,7 +18,7 @@ $$("button", pr).forEach(b => b.onclick = () => metodo(+b.dataset.i)); metodo(0)
 const sec = $(".vuelo"), c = $("canvas", sec), esc = $(".esc", sec), h1 = $("h1", sec), baja = $(".baja", sec), guia = $(".guia", sec), claros = $(".claros", sec), bots = $$(".claros button", sec);
 const den = $(".dentro", sec), rango = $("input", den), mango = $(".mango", den);
 const cur = { x: 0, y: 0, sx: 0, sy: 0 };
-let dentro = -1, nube = 0, nubeMeta = 0, linea = 0, lineaMeta = 0, tapando = false, gl = null, hayFoto = 0;
+let dentro = -1, nube = 0, nubeMeta = 0, franja = 1, linea = 0, lineaMeta = 0, tapando = false, gl = null, hayFoto = 0;
 const mover = e => { cur.x = e.clientX / innerWidth * 2 - 1; cur.y = e.clientY / innerHeight * 2 - 1; };
 addEventListener("pointermove", mover);
 const vacio = document.createElement("canvas"); vacio.width = vacio.height = 4;
@@ -31,6 +31,9 @@ foto("selva-m").then(async s => {
   gl = pantallaGL(c, FRAG_VUELO, 1);
   if (!gl) { esc.style.background = `url(${M["selva-m"]}) center/cover`; return; }
   gl.textura("F", 0, s); gl.textura("M", 1, vacio);
+  if (innerWidth * Math.min(devicePixelRatio || 1, 2) < 1300) return;
+  const g = await foto("selva"); await g.decode?.().catch(() => {}); selva = g;
+  if (dentro < 0 && !tapando) gl.textura("F", 0, g);
 });
 const espera = ms => new Promise(k => setTimeout(k, quieto ? 0 : ms));
 async function cruza(i) { // las nubes tapan, cambia la foto, las nubes se abren
@@ -52,12 +55,12 @@ rango.oninput = () => lineaMeta = rango.value / 1000;
 bucle(sec, t => {
   const P = recorrido(sec); medir(t);
   document.body.classList.toggle("en-escena", scrollY < sec.offsetHeight - 80);
-  document.body.classList.toggle("claro", P < .16 && dentro < 0 && !tapando);
   const bajada = suave(.02, .42, P);
   nubeMeta = tapando ? 0 : dentro >= 0 ? 1 : bajada; nube += (nubeMeta - nube) * (quieto ? 1 : tapando ? .13 : .08);
+  franja += ((tapando ? 0 : 1) - franja) * (quieto ? 1 : .12);
   linea += (lineaMeta - linea) * (quieto ? 1 : .14);
   cur.sx += ((quieto ? 0 : cur.x) - cur.sx) * .06; cur.sy += ((quieto ? 0 : cur.y) - cur.sy) * .06;
-  if (gl) { gl.u("K", cur.sx, cur.sy); gl.u("P", nube); gl.u("Z", dentro >= 0 ? 0 : P); gl.u("L", linea); gl.u("H", hayFoto); gl.u("T", quieto ? 0 : t); gl.pinta(); }
+  if (gl) { gl.u("K", cur.sx, cur.sy); gl.u("P", nube); gl.u("Z", dentro >= 0 ? 0 : P); gl.u("L", linea); gl.u("H", hayFoto); gl.u("B", franja); gl.u("T", quieto ? 0 : t); gl.pinta(); }
   h1.style.opacity = baja.style.opacity = dentro >= 0 || tapando ? 0 : 1 - suave(.08, .3, P); h1.style.scale = 1 + P * 2.4;
   const ver = suave(.28, .52, P); claros.style.opacity = ver; claros.style.pointerEvents = ver > .6 && !tapando ? "auto" : "none"; claros.inert = ver < .6;
   guia.style.opacity = dentro >= 0 || tapando ? 0 : suave(.45, .6, P);
@@ -66,7 +69,7 @@ bucle(sec, t => {
 });
 
 const FRAG_VUELO = `
-in vec2 v;out vec4 C;uniform sampler2D F,M;uniform vec2 R,K;uniform float P,Z,L,T,H;
+in vec2 v;out vec4 C;uniform sampler2D F,M;uniform vec2 R,K;uniform float P,Z,L,T,H,B;
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
@@ -87,5 +90,9 @@ void main(){
   vec2 cp=vec2(v.x*asp,v.y);float n1=fbm(cp*mix(1.5,.35,P)+vec2(T*.03,4.)),n2=fbm(cp*mix(2.6,.8,P)+vec2(-T*.02,9.)-K*.05);
   float nube=smoothstep(mix(.28,.95,P),mix(.72,1.25,P),n1*.75+n2*.45);
   nube=max(nube,(1.-smoothstep(0.,.9,P))*.18);
+  // las nubes se juntan detrás del título y dejan ver la selva oscura donde van el encabezado y la frase
+  float y=v.y+(n2-.5)*.3,centro=smoothstep(.86,.5,y)*smoothstep(-.62,-.3,y);
+  nube=mix(nube,max(nube,(1.-smoothstep(0.,.7,P))*smoothstep(.62,.1,abs(v.y-.04))*.72)*centro,B);
   col=mix(col,mix(vec3(.5,.62,.62),vec3(.93,.96,.93),n2*1.3),clamp(nube,0.,.94));
+  col*=1.-.62*smoothstep(.62,1.,v.y)-.6*smoothstep(-.42,-.95,v.y);
   C=vec4(col,1);}`;

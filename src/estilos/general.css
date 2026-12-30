@@ -27,15 +27,15 @@ html:not(.js) #carga,.cargado #carga{display:none}
 #carga b{position:absolute;right:var(--lado);bottom:.02em;font:500 clamp(130px,30vw,420px)/.86 var(--letra);letter-spacing:-.06em;color:#15181b;font-variant-numeric:tabular-nums}
 
 /* encabezado y pie fijos */
-#cabeza,#pie{position:fixed;left:0;right:0;z-index:20;display:flex;align-items:center;padding:0 var(--lado);background:var(--fondo);transition:color .3s}
-.en-escena #cabeza,.en-escena #pie,[data-vista=inicio] #cabeza,[data-vista=inicio] #pie{background:none}
+#cabeza,#pie{position:fixed;left:0;right:0;z-index:20;display:flex;align-items:center;padding:0 var(--lado);background:var(--fondo);transition:color .35s,background-color .35s}
+.en-escena #cabeza,.en-escena #pie,[data-vista=inicio] #cabeza,[data-vista=inicio] #pie{background-color:transparent}
 #cabeza{top:0;height:var(--alto);gap:28px}#pie{bottom:0;height:var(--pie);gap:26px;justify-content:flex-end;font-size:15px}
 #cabeza a,#pie a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .rol{color:var(--suave)}#cabeza nav{margin-left:auto;display:flex;gap:24px}
 #cabeza nav a,#pie a{position:relative}
 #cabeza nav a::after,#pie a::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;scale:0 1;transform-origin:left;transition:scale .25s}
 #cabeza nav a:hover::after,#cabeza nav a[aria-current]::after,#pie a:hover::after{scale:1}
-#cabeza,#pie{color:var(--tinta)}.en-escena #cabeza,.en-escena #pie{--suave:var(--tinta)}.claro #cabeza,.claro #pie{color:#0a2621;--suave:#0a2621;text-shadow:0 0 14px #e6efea,0 0 5px #e6efea}
+#cabeza,#pie{color:var(--tinta)}.en-escena #cabeza,.en-escena #pie{--suave:var(--tinta)}
 .corto{display:none}
 .boton,.pildora{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--tinta);color:var(--fondo);text-decoration:none;border:0;transition:translate .2s,scale .2s}
 .boton:hover,.pildora:hover{scale:1.04}.boton:active{scale:.98}
