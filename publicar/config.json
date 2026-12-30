@@ -1,0 +1,9 @@
+{
+  "sitio": "https://dilangarces.com",
+  "carpetaCorrecta": {
+    "archivos": ["index.html", "_astro", "sitemap.xml"],
+    "archivoConTexto": "sitemap.xml",
+    "texto": "https://dilangarces.com"
+  },
+  "nuncaBorrar": ["_astro/"]
+}

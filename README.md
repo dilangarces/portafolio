@@ -156,6 +156,17 @@ Las pistas están fuera de git, en `src/proyectos/orquesta/sonido-pendiente/`. C
 
 </details>
 
+## Publicar
+
+Se trabaja en una rama aparte. Al pasar los cambios a `main`, GitHub construye el sitio, sube a dilangarces.com solo los archivos que cambiaron y limpia la caché de Cloudflare.
+
+- Las demás ramas solo se construyen, para detectar errores antes de publicar.
+- Para volver a una versión anterior, se revierte el cambio en `main`.
+- El proceso solo borra archivos que él mismo subió.
+- Los accesos son secretos del repositorio: `FTP_SERVIDOR`, `FTP_USUARIO`, `FTP_CLAVE`, `CLOUDFLARE_ZONA` y `CLOUDFLARE_TOKEN`.
+
+Para usarlo en otro sitio: copiar `publicar/` y `.github/workflows/publicar.yml`, instalar `basic-ftp`, cambiar `publicar/config.json` y crear secretos propios de ese sitio.
+
 ## Créditos
 
 - **Garimpo:** con Simón Paipa y Braulio Genés. Fotos de minas: Illegal mining dataset (GoldFever), L. C. Gomes Silva, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).

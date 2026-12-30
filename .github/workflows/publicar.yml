@@ -1,0 +1,39 @@
+name: Publicar el sitio
+
+# Cada cambio se construye para comprobar que no hay errores.
+# Solo lo que llega a main se sube a dilangarces.com.
+on:
+  push:
+    paths-ignore: ["README.md", "docs/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sitio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Construir el sitio
+        run: npm run build
+      - name: Subir los archivos que cambiaron
+        if: github.ref == 'refs/heads/main'
+        run: node publicar/subir.mjs
+        env:
+          FTP_SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+          FTP_USUARIO: ${{ secrets.FTP_USUARIO }}
+          FTP_CLAVE: ${{ secrets.FTP_CLAVE }}
+          CLOUDFLARE_ZONA: ${{ secrets.CLOUDFLARE_ZONA }}
+          CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
