@@ -28,7 +28,6 @@ function cuadro(i) { // el cuadro pedido o el más cercano que ya está abierto
 if (!grande) { cerca.src = M.discos; }
 bucle(sec, () => {
   const P = recorrido(sec);
-  document.body.classList.toggle("en-escena", scrollY < sec.offsetHeight + innerHeight - 80);
   const meta = P < .34 ? P / .34 * 27 : 27 + entre((P - .34) / .5) * (N - 28); k += (meta - k) * (quieto ? 1 : .2);
   const d = Math.min(devicePixelRatio || 1, 2), w = Math.min(c.clientWidth * d, 2560) | 0, h = w * c.clientHeight / c.clientWidth | 0, i = cuadro(Math.round(k)), clave = i + "/" + w + "/" + h;
   if (i >= 0 && clave != puesto) {
@@ -46,7 +45,7 @@ const par = $(".partida"), cua = $(".cuadro", par), ve = $("video", cua), bt = $
 const chrome = !!window.chrome && !matchMedia("(pointer:coarse)").matches; bt.hidden = !chrome; av.hidden = chrome;
 let marco = null, visto = false, espera;
 bt.onclick = () => {
-  if (marco) { marco.remove(); marco = null; bt.textContent = "Jugar con la voz"; par.classList.remove("jugando"); quieto || ve.play().catch(() => {}); return; }
+  if (marco) { marco.remove(); marco = null; bt.textContent = "Jugar con la voz"; par.classList.remove("jugando"); tonos(); quieto || ve.play().catch(() => {}); return; }
   marco = document.createElement("iframe"); marco.src = "/rockey/juego/?directo"; marco.title = "Rockey, el juego"; marco.allow = "microphone; autoplay; fullscreen";
   marco.onload = () => marco?.focus(); cua.append(marco); ve.pause(); bt.textContent = "Volver al video"; par.classList.add("jugando"); par.scrollIntoView({ behavior: quieto ? "auto" : "smooth" });
 };
@@ -60,6 +59,16 @@ new IntersectionObserver(e => {
   if (quieto || marco) return; s ? ve.play().catch(() => {}) : ve.pause();
 }, { threshold: .4 }).observe(par);
 hieloVivo($(".hielo"));
+
+/* Encabezado y pie: blancos sobre el estadio, oscuros sobre el hielo.
+   Cada uno cambia cuando el hielo le llega, y también en las pantallas claras del juego. */
+const info = $(".info"), tonos = () => {
+  const y = info.getBoundingClientRect().top, claro = !!marco?.contentDocument?.querySelector("#start-screen.show"), cubre = claro && y > innerHeight * .5;
+  document.body.classList.toggle("en-escena", y > 40);
+  document.body.classList.toggle("cabeza-hielo", y <= 40 || cubre && par.getBoundingClientRect().top < 40);
+  document.body.classList.toggle("pie-hielo", y < innerHeight - 28 || cubre && par.getBoundingClientRect().top < innerHeight - 28);
+};
+addEventListener("scroll", tonos, { passive: true }); addEventListener("resize", tonos); setInterval(() => marco && tonos(), 250); tonos();
 
 // Pista de hielo con rayones y discos que el cursor empuja
 function hieloVivo(c) {

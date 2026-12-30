@@ -11,6 +11,8 @@
 .partida::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0000 20%,#0000 55%,#000b);pointer-events:none}
 .mando{position:absolute;z-index:1;left:var(--lado);right:var(--lado);bottom:92px;display:flex;flex-direction:column-reverse;align-items:center;gap:18px;text-align:center;font-size:18px;text-shadow:0 1px 12px #000}
 .jugar{min-height:64px;padding:0 36px;border:0;border-radius:99px;background:#fff;color:#0e1c2b;font:700 19px Orbitron,sans-serif;transition:scale .2s;box-shadow:0 10px 30px #0008}.jugar:hover{scale:1.05}
-[data-vista=rockey].en-escena #cabeza,[data-vista=rockey].en-escena #pie{color:#fff;--suave:#fff}
+[data-vista=rockey] #cabeza,[data-vista=rockey] #pie{color:#fff;--suave:#fff;background-color:#dfe9f000}
+[data-vista=rockey].cabeza-hielo #cabeza,[data-vista=rockey].pie-hielo #pie{color:#0e1c2b;--suave:#33475a;background-color:#dfe9f0}
+[data-vista=rockey] #cabeza::before{content:"";position:absolute;inset:0 0 -36px;z-index:-1;background:linear-gradient(#000b,#0000);opacity:0;transition:opacity .35s;pointer-events:none}[data-vista=rockey].en-escena:not(.cabeza-hielo) #cabeza::before{opacity:1}
 .rockey .info{isolation:isolate;overflow:clip}.rockey .info::before{content:"";position:absolute;inset:0;z-index:-1;background:#e6eff5de}
 .hielo{--alza:clamp(80px,12vh,150px);position:sticky;top:0;width:100vw;height:100svh;max-width:none;margin:calc(-1*var(--alza)) 0 calc(var(--alza) - 100svh) calc(-1*var(--lado));z-index:-2}
