@@ -1,0 +1,23 @@
+---
+import "./estilo.css";
+import Datos from "../../partes/Datos.astro";
+import { MUS, conSonido } from "./musicos.js";
+import { M } from "./medios.js";
+---
+<section class="sala portada">
+  <div class="esc">
+    <div class="palcos">{MUS.map((m, i) => <button type="button" class="palco" data-i={i} aria-pressed="true" aria-label={`${m.nombre}: apagar o encender`} style={`--px:${m.px}%`}><video src={M[m.id + ".mp4"]} poster={M[m.id + ".webp"]} muted loop playsinline preload="auto"></video><span>{m.nombre}</span></button>)}</div>
+    <div class="todos"><video src={M["banda-dirigida.mp4"]} poster={M["banda-dirigida.webp"]} muted loop playsinline preload="auto" aria-label="Toda la banda tocando, vista desde el lugar del director"></video></div>
+    <h1>Orquesta</h1>
+    <p class="lema">Eres el director. Tú decides qué instrumentos suenan.</p>
+    <div class="diriges"><p>Ahora tocan todos.</p><span class="en-celular">El juego funciona en computador.</span><a class="boton" href="https://dilangarces.com/portfolio/orquesta/" target="_blank" rel="noopener">Dirigir la banda</a></div>
+    {conSonido && <button type="button" class="sonido" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Activar sonido</span></button>}
+  </div>
+</section>
+<section class="info">
+  <div class="resumen"><h2>Separamos una canción en cuatro instrumentos para que cualquiera pueda dirigirla.</h2>
+    <Datos datos={{ "Mi papel": "Coordinación, escenario e interacciones", Equipo: "Linda Quintana, Veronica Cerquera y Juan Moreno", "Hecho con": "Unity y Maya", Clase: "Animación 3D y dinámicas" }} /></div>
+  <div class="cap"><h3>La idea</h3><p>Batería, piano, saxofón y voz tienen cada uno su propio músico. Todos se mueven cuando tocan.</p></div>
+  <div class="cap"><h3>Mi parte</h3><p>Coordiné al equipo, modelé el escenario y construí la experiencia y todas las interacciones. Mis compañeros animaron a los personajes.</p></div>
+</section>
+<script>import "./escena.js";</script>

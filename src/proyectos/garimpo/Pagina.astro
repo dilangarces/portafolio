@@ -1,0 +1,36 @@
+---
+import "./estilo.css";
+import Datos from "../../partes/Datos.astro";
+import { CLAROS } from "./claros.js";
+import { M } from "./medios.js";
+---
+<section class="vuelo portada">
+  <div class="esc">
+    <canvas aria-hidden="true"></canvas>
+    <h1>Garimpo</h1>
+    <p class="baja">Bajo las nubes hay algo que no debería estar ahí. Baja.</p>
+    <div class="claros">{CLAROS.map((c, i) => <button type="button" data-i={i} style={`left:${c.x}%;top:${c.y}%;--t:${c.t}`} aria-label={`Entrar en la foto ${i + 1}: ${c.mina} es mina`}><img src={M[c.n]} alt="" width="1280" height="720"><img class="rx" src={M[c.n + "-rayosx"]} alt="" width="1280" height="720"></button>)}</div>
+    <p class="guia">Entra en un claro</p>
+    <div class="dentro" hidden>
+      <input type="range" min="0" max="1000" value="0" aria-label="Rayos X: cuánto de la foto se revisa">
+      <i class="mango" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+      <p><b></b> de esta foto es mina</p>
+      <div class="botones"><button type="button" class="sale">Volver a la selva</button><button type="button" class="otra">Otra foto</button></div>
+    </div>
+    <small class="cred">Foto: Illegal mining dataset (GoldFever), L. C. Gomes Silva, CC BY 4.0</small>
+  </div>
+</section>
+<section class="info">
+  <div class="resumen"><h2>Le enseñé a un computador a encontrar minas ilegales de oro y a medir cuánta selva ocupan.</h2>
+    <Datos datos={{ "Mi papel": "Lideré preprocesamiento, segmentación, características y clasificación", Equipo: "Simón Paipa y Braulio Genés", "Hecho con": "Python, PyTorch, OpenCV y scikit-learn", Datos: "2.006 fotos aéreas" }} /></div>
+  <div class="prueba">
+    <div class="marco"><img src={M["1000-umbral"]} alt="Resultado con Umbral de luz" width="1280" height="720"></div>
+    <div class="metodos" role="group" aria-label="Método"></div>
+    <p aria-live="polite"></p>
+  </div>
+  <div class="cap"><h3>La decisión</h3><p>Ningún filtro bastaba solo. Usé las mejores máscaras de color para entrenar una red neuronal, una U-Net, y dejé que ella trazara el contorno.</p></div>
+  <div class="cap"><h3>El resultado</h3><p>Con las máscaras de la red, un clasificador acertó el 97,7 % de las veces en 308 fotos que nunca había visto. Le bastaron 7 de las 169 medidas que probamos.</p></div>
+  <div class="cap error"><div><h3>Dónde se equivoca</h3><p>Esto es un río. La red confundió su playa clara con una mina. En 2027 continúo el proyecto como tesis.</p></div>
+    <div class="rio"><img src={M["80"]} alt="Río de aguas claras visto desde el aire" width="1280" height="720" loading="lazy"><img src={M["80-rayosx"]} alt="El mismo río, marcado por error como mina" width="1280" height="720" loading="lazy"></div></div>
+</section>
+<script>import "./escena.js";</script>

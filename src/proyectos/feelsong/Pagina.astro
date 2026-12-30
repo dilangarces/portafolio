@@ -1,0 +1,34 @@
+---
+import "./estilo.css";
+import Datos from "../../partes/Datos.astro";
+---
+<section class="viaje portada">
+  <div class="esc">
+    <h1>Feelsong</h1>
+    <canvas class="show" aria-hidden="true"></canvas>
+    <canvas class="mundo3d" aria-hidden="true"></canvas>
+    <p class="paso p1">Una canción cambia de emoción mientras suena.</p>
+    <p class="paso p2">El escenario puede cambiar con ella.</p>
+    <div class="puerta"><p>El show se vive con sonido.</p>
+      <button type="button" class="boton abre">Activar sonido</button><button type="button" class="mudo">Ver sin sonido</button></div>
+    <button type="button" class="sonido" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Activar sonido</span></button>
+  </div>
+</section>
+<section class="tablero">
+  <h2 class="oculto">El tablero</h2>
+  <p class="ahora"><span>Ahora suena</span><strong></strong></p>
+  <canvas class="cinta" role="img" aria-label="La canción completa, coloreada por emoción: triste, neutral y alegre"></canvas>
+  <div class="medidas">
+    <p><strong class="m-tempo"></strong><span>Tempo, pulsos por minuto</span></p>
+    <p><strong class="m-brillo"></strong><span>Brillo, en hercios</span></p>
+    <p><strong class="m-textura"></strong><span>Textura, de suave a áspera</span></p>
+  </div>
+</section>
+<section class="info">
+  <div class="resumen"><h2>Diseñé un show que cambia de color y de forma con la emoción de la canción.</h2>
+    <Datos datos={{ "Mi papel": "El tablero y toda la parte visual", Equipo: "Edward trabajó el modelo", "Hecho con": "Python, scikit-learn y Canvas", Código: "Privado" }} /></div>
+  <div class="cap"><h3>El reto</h3><p>Un modelo puede decir "esta canción es triste", pero eso no sirve en un concierto. Había que convertirlo en algo que el público viera.</p></div>
+  <div class="cap"><h3>La decisión</h3><p>El tablero no tiene controles complicados. Lo pensamos para que lo maneje la misma persona que está cantando.</p></div>
+  <div class="cap"><h3>Lo difícil</h3><p>Al principio, el modelo casi no reconocía cierto tipo de canciones. Edward ajustó el entrenamiento para que esas equivocaciones le costaran más.</p></div>
+</section>
+<script>import "./escena.js";</script>

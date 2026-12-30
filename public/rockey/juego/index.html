@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rockey</title>
+  <script type="module" crossorigin src="./assets/index-BYjFpZUJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dl6wreFV.css">
+</head>
+<body>
+
+<div id="arcade-background"></div>
+<canvas id="renderCanvas" tabindex="0"></canvas>
+<div id="error-box"></div>
+
+<!-- Loading overlay -->
+<div id="loading" class="panel">
+  <div id="loading-text" class="ui-text">INICIANDO...</div>
+  <div id="loading-bar"><div id="loading-fill"></div></div>
+</div>
+
+<!-- Start screen -->
+<div id="start-screen" class="panel">
+  <!-- Las secciones se alinean directamente en el centro del panel -->
+  <section id="welcome-screen" class="screen-section active">
+    <div class="title-block">
+      <h1 id="start-title" class="title-hero" aria-label="ROCKEY">
+        <span class="title-letter">R</span>
+        <span class="title-letter">O</span>
+        <span class="title-letter">C</span>
+        <span class="title-letter">K</span>
+        <span class="title-letter">E</span>
+        <span class="title-letter">Y</span>
+      </h1>
+    </div>
+    <div class="start-options">
+      <button id="welcome-start-btn" class="btn-primary btn-start">JUGAR CON LA VOZ</button>
+      <p class="start-note">Con la voz se descargan unos 40 MB. El audio no sale de tu equipo.</p>
+    </div>
+  </section>
+
+  <section id="calibration-screen" class="screen-section">
+    <div class="calibration-panel">
+      <header class="calibration-header">
+        <div id="calibration-status" class="ui-text">Di el color resaltado</div>
+      </header>
+
+      <div class="calibration-body">
+          <div id="calibration-visualizer" class="calibration-visualizer">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+        <ul id="calibration-list" class="calibration-list">
+          <li class="calibration-item" data-color="rojo">
+            <span class="step-index">01</span>
+            <span class="marker"></span>
+            <span class="word">ROJO</span>
+          </li>
+          <li class="calibration-item" data-color="azul">
+            <span class="step-index">02</span>
+            <span class="marker"></span>
+            <span class="word">AZUL</span>
+          </li>
+          <li class="calibration-item" data-color="verde">
+            <span class="step-index">03</span>
+            <span class="marker"></span>
+            <span class="word">VERDE</span>
+          </li>
+          <li class="calibration-item" data-color="amarillo">
+            <span class="step-index">04</span>
+            <span class="marker"></span>
+            <span class="word">AMARILLO</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="calibration-footer">
+        <div id="calibration-countdown" class="calibration-countdown-display" aria-hidden="true"></div>
+        <button id="start-btn" class="btn-primary btn-start">COMENZAR JUEGO</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- HUD Elements -->
+<div id="hud-container">
+  <div id="hud-top-left">
+    <div id="score-card" class="hud-panel">
+      <div class="hud-label">DISCOS DE HOCKEY</div>
+      <div class="hud-value">
+        <span class="hud-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="6" fill="currentColor" />
+          </svg>
+        </span>
+        <div id="score">000</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hud-top-right">
+    <div id="timer-card" class="hud-panel">
+      <div class="hud-label">TIEMPO</div>
+      <div class="hud-value">
+        <span class="hud-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="12" x2="15" y2="14" />
+          </svg>
+        </span>
+        <div id="timer">00:00</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Barra de progreso de spawn -->
+<div id="spawn-progress"><div id="spawn-progress-fill"></div></div>
+
+<!-- Microphone Error / Advice -->
+<div id="mic-feedback-panel" class="hud-panel error-state" style="display: none;">
+  <span id="mic-error"></span>
+  <button id="mic-fix-btn" class="btn-secondary btn-small">Intentar Reconectar</button>
+</div>
+
+<!-- Cinematic score overlay -->
+<div id="cinematic-score" aria-hidden="true">
+  <div id="cin-score-value">000</div>
+  <div id="cin-score-of">/ 400</div>
+  <p class="cin-score-label">DISCOS ANOTADOS</p>
+</div>
+
+<!-- Session high score corner -->
+<div id="high-score-corner">
+  <span class="hs-label">MEJOR</span>
+  <span id="hs-value">---</span>
+</div>
+
+<!-- Microphone indicator -->
+<div id="mic-wrap">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="mic-svg">
+    <rect x="9" y="2" width="6" height="12" rx="3" fill="#888"/>
+    <path d="M5 11a7 7 0 0 0 14 0" stroke="#888" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="12" y1="18" x2="12" y2="22" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+    <line x1="8"  y1="22" x2="16" y2="22" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- Cinematic Game-Over transition -->
+<div id="cinematic-vignette"  aria-hidden="true"></div>
+<div id="cinematic-blackfill" aria-hidden="true"></div>
+<div id="cinematic-logo"      aria-hidden="true">
+  <img src="./logo-removebg-preview.webp" alt="Logo" id="cinematic-logo-img" />
+  <p class="anniversary-year">25 Aniversario</p>
+  <p class="anniversary-program">Programa Ingeniería en Multimedia</p>
+</div>
+
+</body>
+</html>

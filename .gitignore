@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+vista-*.jpg
+
+# Canción de la Orquesta: no entra hasta tener el permiso
+src/proyectos/orquesta/sonido-pendiente/
+src/proyectos/orquesta/sonido/

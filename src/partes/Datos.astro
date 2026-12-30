@@ -1,0 +1,5 @@
+---
+// Ficha de datos: clave y valor, sin adornos. Los valores pueden llevar HTML.
+const { datos } = Astro.props;
+---
+<dl class="datos">{Object.entries(datos).map(([k, v]) => <div><dt>{k}</dt><dd set:html={v} /></div>)}</dl>

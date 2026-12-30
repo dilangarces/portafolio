@@ -1,0 +1,16 @@
+.bajada{height:620vh;position:relative}
+.bajada .esc{position:sticky;top:0;height:100svh;overflow:hidden;background:#101114;color:#fff}
+.bajada .base,.bajada canvas,.bajada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bajada .esc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 20%,#0000 60%,#000a);pointer-events:none}
+.bajada h1{position:absolute;z-index:1;left:0;right:0;top:50%;translate:0 -46%;text-align:center;font:800 clamp(56px,17.4vw,290px)/.9 Orbitron,sans-serif;letter-spacing:-.045em;text-shadow:0 10px 60px #000a;pointer-events:none}
+.frase{position:absolute;z-index:1;left:var(--lado);bottom:104px;max-width:15em;font-size:clamp(28px,4vw,62px);line-height:1.06;letter-spacing:-.03em;opacity:0;pointer-events:none;text-shadow:0 2px 26px #000c}
+.f2{font-size:clamp(20px,1.9vw,29px);line-height:1.25;letter-spacing:-.01em;max-width:18em}.f2 strong{display:block;font:800 clamp(64px,12vw,200px)/.95 Orbitron,sans-serif;letter-spacing:-.04em;color:#ff4a50;margin-bottom:14px;text-shadow:0 4px 40px #0009}
+.partida{position:relative;height:100svh;overflow:hidden;background:#0b0c0e;color:#fff}
+.cuadro,.cuadro video,.cuadro iframe{border:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jugando::after{display:none}.jugando .mando{bottom:auto;top:calc(var(--alto) + 6px)}.jugando .jugar{min-height:44px;padding:0 20px;font-size:14px}
+.partida::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0000 20%,#0000 55%,#000b);pointer-events:none}
+.mando{position:absolute;z-index:1;left:var(--lado);right:var(--lado);bottom:92px;display:flex;flex-direction:column-reverse;align-items:center;gap:18px;text-align:center;font-size:18px;text-shadow:0 1px 12px #000}
+.jugar{min-height:64px;padding:0 36px;border:0;border-radius:99px;background:#fff;color:#0e1c2b;font:700 19px Orbitron,sans-serif;transition:scale .2s;box-shadow:0 10px 30px #0008}.jugar:hover{scale:1.05}
+[data-vista=rockey].en-escena #cabeza,[data-vista=rockey].en-escena #pie{color:#fff;--suave:#fff}
+.rockey .info{isolation:isolate;overflow:clip}.rockey .info::before{content:"";position:absolute;inset:0;z-index:-1;background:#e6eff5de}
+.hielo{--alza:clamp(80px,12vh,150px);position:sticky;top:0;width:100vw;height:100svh;max-width:none;margin:calc(-1*var(--alza)) 0 calc(var(--alza) - 100svh) calc(-1*var(--lado));z-index:-2}

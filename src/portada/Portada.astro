@@ -1,0 +1,28 @@
+---
+// Portada: los proyectos cuelgan de un riel por sus dos esquinas. También hay vista de lista.
+// Las dos vistas están en la página; data-modo en <html> decide cuál se ve.
+import { PROYECTOS } from "../proyectos/index.js";
+import { FRASE } from "../textos.js";
+---
+<h1 class="oculto">Proyectos de Dilan Garces</h1>
+<div class="galeria">
+  <svg class="hilo" aria-hidden="true"><path/></svg>
+  <div class="pista" tabindex="0" role="region" aria-label="Proyectos. Usa las flechas para recorrerlos.">
+    <div class="mundo">
+      {PROYECTOS.map(({ id, nombre, tipo, pieza: q }, i) => <a class="pieza" href={`/${id}/`} data-i={i} data-id={id} data-ancho={q.ancho} data-alto={q.alto} data-tipo={tipo} data-nombre={nombre} draggable="false" aria-label={`${nombre}: ${tipo}`}>
+        <i class="pinza"></i><i class="pinza"></i>
+        <span class="cuerpo">{q.lienzo ? <canvas width={q.ancho * 2} height={q.alto * 2} /> : q.video ? <video src={q.video} poster={q.imagen} muted loop playsinline preload="none" /> : <img src={q.imagen} alt="">}</span></a>)}
+      <div class="final"><p>{FRASE}</p><a class="boton" href="/contacto/">Contáctame</a></div>
+    </div>
+  </div>
+  <div class="rotulo" aria-hidden="true"><strong></strong><span></span></div>
+</div>
+<div class="lista">
+  <div class="fila cab" aria-hidden="true"><span>N.º</span><span>Proyecto</span><span>Qué es</span><span>Mi papel</span></div>
+  {PROYECTOS.map((p, i) => <a class="fila" href={`/${p.id}/`} data-foto={p.miniatura}><span>{i + 1}</span><strong>{p.nombre}</strong><span>{p.tipo}</span><span class="papel">{p.papel}</span><img src={p.miniatura} alt="" width="96" height="60"></a>)}
+  <img class="flota" src={PROYECTOS[0].miniatura} alt="" width="360" height="225">
+</div>
+<div class="cambio" role="group" aria-label="Vista de los proyectos">
+  <button type="button" data-modo="galeria">Galería</button><button type="button" data-modo="lista">Lista</button>
+</div>
+<script>import "./portada.js";</script>

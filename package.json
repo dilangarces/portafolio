@@ -1,0 +1,15 @@
+{
+  "name": "portafolio-dilan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^6.0.1",
+    "astro": "^7.5.5",
+    "three": "^0.188.0"
+  }
+}

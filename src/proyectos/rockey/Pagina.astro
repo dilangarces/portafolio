@@ -1,0 +1,32 @@
+---
+import "./estilo.css";
+import Datos from "../../partes/Datos.astro";
+import inicio from "./medios/vuelo/000.webp?url";
+import discos from "./medios/discos-hd.mp4?url";
+import discosFoto from "./medios/discos-hd.webp?url";
+import partida from "./medios/partida.mp4?url";
+import poster from "./medios/poster.webp?url";
+---
+<section class="bajada portada">
+  <div class="esc">
+    <img class="base" src={inicio} alt="" width="1920" height="1080">
+    <canvas aria-hidden="true"></canvas>
+    <video class="cerca" src={discos} poster={discosFoto} muted loop playsinline preload="metadata" aria-label="Los discos caen por la ranura, vistos muy de cerca"></video>
+    <h1>Rockey</h1>
+    <p class="frase f1">400 discos, 60 segundos y ningún botón.</p>
+    <p class="frase f2"><strong>«Rojo»</strong>Dices un color y la plataforma se inclina hacia esa esquina.</p>
+  </div>
+</section>
+<section class="partida">
+  <div class="cuadro"><video src={partida} poster={poster} width="1280" height="720" muted loop playsinline aria-label="Partida real: la plataforma se inclina y los discos caen por las ranuras"></video></div>
+  <div class="mando"><button type="button" class="jugar" hidden>Jugar con la voz</button><p class="solo-chrome">Se juega con la voz en un computador, con Chrome.</p></div>
+</section>
+<section class="info">
+  <canvas class="hielo" aria-hidden="true"></canvas>
+  <div class="resumen"><h2>Dirigí un juego que solo se maneja hablando y que responde sin salir del navegador.</h2>
+    <Datos datos={{ "Mi papel": "Dirección del equipo, voz, física, unión de los sistemas y coherencia visual", Equipo: "Simón Paipa y David Alvarado", "Hecho con": "TypeScript, Babylon.js, cannon-es y Vosk", Código: `<a href="https://github.com/dilangarces/rockey" target="_blank" rel="noopener">GitHub</a>` }} /></div>
+  <div class="cap"><h3>Lo difícil</h3><p>La primera versión enviaba la voz a un servicio en internet. La respuesta tardaba tanto que no se podía jugar.</p></div>
+  <div class="cap"><h3>La decisión</h3><p>Cambié a un modelo liviano que corre dentro del navegador y solo escucha las pocas palabras del juego.</p></div>
+  <div class="cap"><h3>El resultado</h3><p>Fue el mejor proyecto de Diseño III. Se jugó en la presentación sin errores.</p></div>
+</section>
+<script>import "./escena.js";</script>

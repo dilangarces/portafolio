@@ -1,0 +1,10 @@
+# El modelo de voz ya viene comprimido: se entrega tal cual, sin que el servidor lo marque como gzip
+RemoveEncoding .gz .tgz
+AddType application/octet-stream .gz
+AddType model/gltf-binary .glb
+AddType application/wasm .wasm
+<IfModule mod_headers.c>
+  <FilesMatch "\.(gz|glb|wasm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>

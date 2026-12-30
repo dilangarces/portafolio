@@ -1,0 +1,16 @@
+.sala{height:640vh;position:relative}
+.sala .esc{position:sticky;top:0;height:100svh;overflow:hidden;background:#0d0504}
+.palcos{position:absolute;inset:0;display:flex;isolation:isolate}
+.palco{--l:0;position:relative;flex:1 1 0;min-width:0;min-height:0;overflow:hidden;border:0;padding:0;background:#0d0504;color:#fbeede;text-align:left}
+.palco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px) 50%;filter:brightness(calc(.1 + var(--l)*1.05)) saturate(calc(.35 + var(--l)*.75))}
+.palco::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 46%,#0000 50%,#0d0504b3),linear-gradient(#0d050499,#0000 22%,#0000 62%,#0d0504d9)}
+.palco span{position:absolute;z-index:1;left:0;right:0;bottom:150px;padding:0 clamp(16px,2.2vw,var(--lado));font-size:clamp(26px,3.2vw,54px);line-height:1;letter-spacing:-.045em;white-space:nowrap;opacity:var(--l)}
+.palco:focus-visible{outline-offset:-8px}
+.todos{position:absolute;inset:0;background:#0d0504}.todos video{width:100%;height:100%;object-fit:cover}
+.todos::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d0504b3,#0000 24%,#0000 42%,#0d0504f2 88%)}
+.sala h1{position:absolute;left:0;right:0;top:50%;translate:0 -62%;text-align:center;font-size:clamp(66px,19.6vw,330px);line-height:.85;letter-spacing:-.065em;pointer-events:none}
+.lema{position:absolute;left:var(--lado);right:var(--lado);bottom:150px;text-align:center;font-size:clamp(18px,1.6vw,24px);pointer-events:none}
+.diriges{position:absolute;left:var(--lado);right:var(--lado);bottom:150px;display:flex;align-items:end;justify-content:space-between;gap:24px;opacity:0}
+.diriges p{font-size:clamp(34px,5.4vw,88px);line-height:.95;letter-spacing:-.05em}
+@media(max-width:820px){.palcos{flex-direction:column}.palco span{bottom:14px}.palco:last-child span{bottom:130px}.palco::after{background:linear-gradient(90deg,#0d0504b3,#0000 60%)}.diriges{flex-direction:column;align-items:start;bottom:138px}}
+.en-celular{display:none}@media(pointer:coarse){.en-celular{display:inline}.diriges .boton{display:none}}
