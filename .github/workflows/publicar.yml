@@ -5,6 +5,8 @@ name: Publicar el sitio
 on:
   push:
     paths-ignore: ["README.md", "docs/**"]
+  # Permite lanzarlo a mano desde la pestaña Actions.
+  workflow_dispatch:
 
 permissions:
   contents: read
