@@ -98,7 +98,7 @@ a.fila:hover{color:var(--tinta);padding-left:14px}.fila>img{display:none}
 .sobre{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);padding:calc(var(--alto) + 50px) var(--lado) 130px;align-items:start}
 .retrato{height:auto;position:sticky;top:calc(var(--alto) + 50px);aspect-ratio:4/5;max-height:calc(100svh - 200px);width:100%;object-fit:cover;object-position:49% 50%;box-shadow:0 26px 46px -22px #15181b80;}
 .sobre h1{font-size:clamp(30px,3.6vw,56px);margin-bottom:34px}.sobre p{font-size:clamp(18px,1.4vw,21px);max-width:34em;margin-bottom:1em}
-.sobre blockquote{font-size:clamp(25px,2.6vw,40px);line-height:1.12;letter-spacing:-.025em;margin:52px 0;padding:0;text-wrap:balance}.sobre .datos{margin-bottom:44px}
+.sobre .datos{margin:52px 0 44px}
 .contacto{min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:100px var(--lado)}
 .contacto h1{font-size:clamp(33px,5vw,78px);line-height:1.16;max-width:17em}.contacto p{margin-top:40px;color:var(--suave);font-size:19px}
 .pildora{font-size:.72em;min-height:1.5em;padding:.12em .55em;vertical-align:.08em;letter-spacing:-.02em}

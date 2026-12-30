@@ -109,7 +109,7 @@ Son mediciones locales en Chrome con la conexión simulada, a 1440 × 860. En l�
 | Inicio, Sobre mí, Contacto y cuatro proyectos | Listo |
 | Revisión en Chrome, en tamaño de computador y de celular | Listo |
 | Rockey con la voz | Funciona en Chrome de computador. En los demás se ve el video |
-| Texto y foto definitivos de Sobre mí | Pendiente |
+| Foto definitiva de Sobre mí | Pendiente |
 | Sonido de Orquesta | Espera el permiso de la canción |
 | Celular real, Safari y Firefox | Falta probar |
 | Publicación en dilangarces.com | Pendiente |
