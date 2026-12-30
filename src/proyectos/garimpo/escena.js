@@ -31,6 +31,9 @@ const nitida = pide > 2300 ? "selva-3840" : pide > 1300 ? "selva-2560" : "";
 foto("selva-1600").catch(() => foto("selva-1600-respaldo")).then(async s => {
   selva = s;
   gl = pantallaGL(c, FRAG_VUELO, 1);
+  // las fotos de las minas esperan a la selva, para no quitarle velocidad
+  $$("[data-src]", claros).forEach(i => i.src = i.dataset.src);
+  sec.classList.add("pronta");
   if (!gl) { esc.style.background = `url(${s.src}) center/cover`; return; }
   gl.textura("F", 0, s); gl.textura("M", 1, vacio);
   if (!nitida || navigator.connection?.saveData) return;
@@ -63,6 +66,7 @@ bucle(sec, t => {
   linea += (lineaMeta - linea) * (quieto ? 1 : .14);
   cur.sx += ((quieto ? 0 : cur.x) - cur.sx) * .06; cur.sy += ((quieto ? 0 : cur.y) - cur.sy) * .06;
   if (gl) { gl.u("K", cur.sx, cur.sy); gl.u("P", nube); gl.u("Z", dentro >= 0 ? 0 : P); gl.u("L", linea); gl.u("H", hayFoto); gl.u("B", franja); gl.u("T", quieto ? 0 : t); gl.pinta(); }
+  if (!sec.classList.contains("pronta")) return;
   h1.style.opacity = baja.style.opacity = dentro >= 0 || tapando ? 0 : 1 - suave(.08, .3, P); h1.style.scale = 1 + P * 2.4;
   const ver = suave(.28, .52, P); claros.style.opacity = ver; claros.style.pointerEvents = ver > .6 && !tapando ? "auto" : "none"; claros.inert = ver < .6;
   guia.style.opacity = dentro >= 0 || tapando ? 0 : suave(.45, .6, P);

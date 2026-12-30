@@ -6,7 +6,7 @@ Código de mi portafolio. Reúne cuatro proyectos de Ingeniería en Multimedia, 
 
 ![Portada: los proyectos cuelgan de un riel](docs/inicio.webp)
 
-**Estado:** primera versión completa, todavía sin publicar. Irá en dilangarces.com.
+**Estado:** primera versión en línea en [dilangarces.com](https://dilangarces.com).
 
 [Propósito](#propósito) · [Proyectos](#proyectos) · [Proceso](#proceso) · [Resultado actual](#resultado-actual) · [Cómo trabajar en el sitio](#cómo-trabajar-en-el-sitio) · [Créditos](#créditos)
 
@@ -112,7 +112,7 @@ Son mediciones locales en Chrome con la conexión simulada, a 1440 × 860. En l�
 | Foto definitiva de Sobre mí | Pendiente |
 | Juego de Orquesta | Se abre desde su página, en computador. Las pistas de la canción van en silencio hasta tener el permiso |
 | Celular real, Safari y Firefox | Falta probar |
-| Publicación en dilangarces.com | Pendiente |
+| Publicación en dilangarces.com | Listo |
 
 ## Cómo trabajar en el sitio
 

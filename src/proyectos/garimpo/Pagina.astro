@@ -10,7 +10,7 @@ import { M } from "./medios.js";
     <canvas aria-hidden="true"></canvas>
     <h1>Garimpo</h1>
     <p class="baja">Bajo las nubes hay algo que no debería estar ahí. Baja.</p>
-    <div class="claros">{CLAROS.map((c, i) => <button type="button" data-i={i} style={`left:${c.x}%;top:${c.y}%;--t:${c.t}`} aria-label={`Entrar en la foto ${i + 1}: ${c.mina} es mina`}><img src={M[c.n]} alt="" width="1280" height="720" fetchpriority="low"><img class="rx" src={M[c.n + "-rayosx"]} alt="" width="1280" height="720" fetchpriority="low"></button>)}</div>
+    <div class="claros">{CLAROS.map((c, i) => <button type="button" data-i={i} style={`left:${c.x}%;top:${c.y}%;--t:${c.t}`} aria-label={`Entrar en la foto ${i + 1}: ${c.mina} es mina`}><img data-src={M[c.n]} alt="" width="1280" height="720"><img class="rx" data-src={M[c.n + "-rayosx"]} alt="" width="1280" height="720"></button>)}</div>
     <p class="guia">Entra en un claro</p>
     <div class="dentro" hidden>
       <input type="range" min="0" max="1000" value="0" aria-label="Rayos X: cuánto de la foto se revisa">
@@ -25,7 +25,7 @@ import { M } from "./medios.js";
   <div class="resumen"><h2>Le enseñé a un computador a encontrar minas ilegales de oro y a medir cuánta selva ocupan.</h2>
     <Datos datos={{ "Mi papel": "Lideré preprocesamiento, segmentación, características y clasificación", Equipo: "Simón Paipa y Braulio Genés", "Hecho con": "Python, PyTorch, OpenCV y scikit-learn", Datos: "2.006 fotos aéreas" }} /></div>
   <div class="prueba">
-    <div class="marco"><img src={M["1000-umbral"]} alt="Resultado con Umbral de luz" width="1280" height="720"></div>
+    <div class="marco"><img src={M["1000-umbral"]} alt="Resultado con Umbral de luz" width="1280" height="720" loading="lazy"></div>
     <div class="metodos" role="group" aria-label="Método"></div>
     <p aria-live="polite"></p>
   </div>

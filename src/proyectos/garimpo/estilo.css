@@ -4,6 +4,7 @@
 .vuelo h1{position:absolute;left:0;right:0;top:50%;translate:0 -58%;text-align:center;font:600 clamp(76px,21vw,340px)/.8 Saira;letter-spacing:-.05em;color:#0a2621;pointer-events:none}
 .vuelo .baja,.vuelo .guia{position:absolute;left:var(--lado);right:var(--lado);bottom:92px;text-align:center;font-size:clamp(18px,1.6vw,24px);pointer-events:none}
 .vuelo .baja,.vuelo .guia{text-shadow:0 1px 14px #000c}.vuelo .guia{top:86px;bottom:auto}
+.vuelo canvas{opacity:0;transition:opacity .6s}.pronta canvas{opacity:1}.vuelo:not(.pronta) :is(.claros,.guia){visibility:hidden}
 .claros{position:absolute;inset:0}.claros[hidden]{display:none}
 .claros button{position:absolute;width:calc(var(--t)*1vw);aspect-ratio:16/10;border:0;padding:0;background:none;transition:filter .3s;filter:drop-shadow(0 0 0 #0000)}
 .claros img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask:var(--b);mask:var(--b);--b:radial-gradient(ellipse 50% 50%,#000 52%,#000a 72%,#0000 98%)}
