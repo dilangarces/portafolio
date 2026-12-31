@@ -5,13 +5,27 @@ const sec = $(".sala"), palcos = $$(".palco", sec), todos = $(".todos", sec), h1
 const luz = MUS.map(() => 0), encendido = MUS.map(() => true);
 if (!quieto) $$("video", sec).forEach(v => v.play().catch(() => {}));
 palcos.forEach((b, i) => b.onclick = () => { encendido[i] = !encendido[i]; b.setAttribute("aria-pressed", encendido[i]); });
-/* Canción: suena desde SoundCloud, en la cuenta de sus intérpretes, y se carga solo cuando la persona la pide */
-const can = $(".cancion", sec);
-$("button", can).onclick = () => {
-  const f = document.createElement("iframe");
-  f.title = "Colombia Tierra Querida, de Ambar Soluciones Musicales, en SoundCloud"; f.allow = "autoplay"; f.src = can.dataset.src;
-  can.replaceChildren(f); f.focus();
+/* Canción: suena desde SoundCloud, en la cuenta de sus intérpretes, y se carga solo cuando la persona la pide.
+   Canción y video nunca suenan a la vez: lo último que se pone detiene lo otro. */
+const can = $(".cancion", sec), prog = $(".programa", can), tel = $(".telon"), cinta = $("video", tel), ver = $(".ver", tel), SC = "https://w.soundcloud.com";
+let rep = null, lista = false;
+const pide = (method, value) => rep?.contentWindow?.postMessage(JSON.stringify({ method, value }), SC);
+$("button", prog).onclick = e => {
+  cinta.pause();
+  rep = document.createElement("iframe");
+  rep.title = "Colombia Tierra Querida, de Ambar Soluciones Musicales, en SoundCloud"; rep.allow = "autoplay"; rep.src = can.dataset.src;
+  e.currentTarget.replaceWith(rep); prog.classList.add("abierto"); rep.focus();
 };
+let porVideo = false; // el video empezó mientras la canción aún cargaba
+addEventListener("message", e => {
+  if (e.origin != SC || !rep || e.source != rep.contentWindow) return;
+  let m; try { m = JSON.parse(e.data).method; } catch { return; }
+  if (m == "ready") { lista = true; pide("addEventListener", "play"); if (porVideo) { pide("pause"); setTimeout(() => porVideo = false, 2500); } }
+  if (m == "play") { if (porVideo) { porVideo = false; pide("pause"); } else cinta.pause(); }
+});
+cinta.onplay = () => { ver.hidden = true; cinta.controls = true; porVideo = !!rep && !lista; pide("pause"); };
+cinta.onended = () => { cinta.controls = false; ver.hidden = false; cinta.load(); };
+ver.onclick = () => { cinta.play().catch(() => {}); cinta.focus(); };
 /* Sonido: las cuatro pistas del juego en un bucle de seis compases */
 let ctx = null, gan = [], suena = false, cargando = null;
 const rotula = t => { son.setAttribute("aria-pressed", suena); $("span", son).textContent = t || (suena ? "Quitar sonido" : "Activar sonido"); };
