@@ -1,5 +1,6 @@
 // Utilidades que comparten las páginas en el navegador.
 export const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+export const di = (es, en) => document.documentElement.lang == "en" ? en : es; // texto según el idioma de la página
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const entre = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));

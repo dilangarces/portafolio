@@ -1,5 +1,5 @@
 // Portada: galería en el riel, lista y pantalla de carga.
-import { $, $$, quieto, entre, bucle, cargaImagen } from "../lib/util.js";
+import { $, $$, quieto, entre, bucle, cargaImagen, di } from "../lib/util.js";
 // un proyecto puede dibujar su propia pieza con un archivo pieza.js en su carpeta
 const PIEZAS = Object.fromEntries(Object.entries(import.meta.glob("../proyectos/*/pieza.js", { eager: true, import: "default" })).map(([k, v]) => [k.split("/")[2], v]));
 const raizDoc = document.documentElement;
@@ -121,7 +121,7 @@ function montaGaleria() {
     const nuevo = sobre >= 0 ? sobre : cerca;
     if (nuevo != foco) {
       foco = nuevo; const p = piezas[foco].el.dataset;
-      $("strong", rot).textContent = p.nombre; $("span", rot).textContent = `${foco + 1} de ${piezas.length}. ${p.tipo}`;
+      $("strong", rot).textContent = p.nombre; $("span", rot).textContent = `${foco + 1} ${di("de", "of")} ${piezas.length}. ${p.tipo}`;
       if (!quieto) rot.animate([{ opacity: 0, translate: "0 14px" }, { opacity: 1, translate: "0 0" }], { duration: 260, easing: "ease-out" });
     }
     const enFinal = Math.abs(centro - fin.x) < fin.w / 2 + 40; rot.classList.toggle("no", enFinal);

@@ -1,30 +1,32 @@
 ---
 import "./estilo.css";
 import Datos from "../../partes/Datos.astro";
+import { idioma } from "../../idioma.js";
+const { en, t } = idioma(Astro);
 import Jugar from "./Jugar.astro";
 import { MUS } from "./musicos.js";
 import { M } from "./medios.js";
 ---
 <section class="sala portada">
   <div class="esc">
-    <div class="palcos">{MUS.map((m, i) => <button type="button" class="palco" data-i={i} aria-pressed="true" aria-label={`${m.nombre}: apagar o encender`} style={`--px:${m.px}%`}><video src={M[m.id + ".mp4"]} poster={M[m.id + ".webp"]} muted loop playsinline preload="auto"></video><span>{m.nombre}</span></button>)}</div>
-    <div class="todos"><video src={M["banda-dirigida.mp4"]} poster={M["banda-dirigida.webp"]} muted loop playsinline preload="auto" aria-label="Toda la banda tocando, vista desde el lugar del director"></video></div>
+    <div class="palcos">{MUS.map((m, i) => <button type="button" class="palco" data-i={i} aria-pressed="true" aria-label={`${t(m.nombre, m.en)}: ${t("apagar o encender", "turn off or on")}`} style={`--px:${m.px}%`}><video src={M[m.id + ".mp4"]} poster={M[m.id + ".webp"]} muted loop playsinline preload="auto"></video><span>{t(m.nombre, m.en)}</span></button>)}</div>
+    <div class="todos"><video src={M["banda-dirigida.mp4"]} poster={M["banda-dirigida.webp"]} muted loop playsinline preload="auto" aria-label={t("Toda la banda tocando, vista desde el lugar del director", "The whole band playing, seen from the conductor’s spot")}></video></div>
     <h1>Orquesta</h1>
-    <p class="lema">Eres el director. Tú decides qué instrumentos suenan.</p>
-    <p class="turno" aria-hidden="true"><span class="con-teclado">Ahora dirige tú.</span><span class="sin-teclado">Ahora tocan todos.</span></p>
+    <p class="lema">{t("Eres el director. Tú decides qué instrumentos suenan.", "You are the conductor. You decide which instruments play.")}</p>
+    <p class="turno" aria-hidden="true"><span class="con-teclado">{t("Ahora dirige tú.", "Now you conduct.")}</span><span class="sin-teclado">{t("Ahora tocan todos.", "Now everyone plays.")}</span></p>
     <div class="accion"><Jugar /></div>
-    <button type="button" class="sonido" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Activar sonido</span></button>
+    <button type="button" class="sonido" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>{t("Activar sonido", "Turn sound on")}</span></button>
   </div>
 </section>
 <section class="funcion" id="partida">
-  <div class="telon"><video src={M["partida.mp4"]} poster={M["partida.webp"]} width="1280" height="720" playsinline preload="none" aria-label="Video de una partida: el director sube al podio y activa los cinco instrumentos"></video><button type="button" class="ver"><span class="boton">Ver una partida</span></button></div>
+  <div class="telon"><video src={M["partida.mp4"]} poster={M["partida.webp"]} width="1280" height="720" playsinline preload="none" aria-label={t("Video de una partida: el director sube al podio y activa los cinco instrumentos", "Gameplay video: the conductor steps onto the podium and starts the five instruments")}></video><button type="button" class="ver"><span class="boton">{t("Ver una partida", "Watch a playthrough")}</span></button></div>
   <div class="otra"><Jugar /></div>
 </section>
 <section class="info">
-  <div class="resumen"><h2>Una canción repartida en cinco instrumentos para que cualquiera pueda dirigirla.</h2>
-    <Datos datos={{ "Mi papel": "Coordinación, escenario e interacciones", Equipo: "Linda Quintana, Veronica Cerquera y Juan Moreno", "Hecho con": "Unity y Maya", Clase: "Animación 3D y dinámicas" }} /></div>
-  <div class="cap"><h3>La idea</h3><p>Batería, bajo, piano, voz y saxofón tienen cada uno su propio músico. Todos se mueven cuando tocan.</p></div>
-  <div class="cap"><h3>Mi parte</h3><p>Coordiné al equipo, modelé el escenario y construí la experiencia y todas las interacciones. Mis compañeros animaron a los personajes.</p></div>
-  <div class="cap"><h3>La canción</h3><p>Orquesta nació con «Colombia Tierra Querida», de Lucho Bermúdez. Como esa canción tiene derechos de autor, para publicar el juego produje «Pueblo Feliz», una canción propia hecha con Google Flow Music. Con ella llegó un músico más: el bajista.</p></div>
+  <div class="resumen"><h2>{t("Una canción repartida en cinco instrumentos para que cualquiera pueda dirigirla.", "One song split across five instruments so anyone can conduct it.")}</h2>
+    <Datos datos={en ? { "My role": "Coordination, stage and interactions", Team: "Linda Quintana, Veronica Cerquera and Juan Moreno", "Made with": "Unity and Maya", Course: "3D animation and dynamics" } : { "Mi papel": "Coordinación, escenario e interacciones", Equipo: "Linda Quintana, Veronica Cerquera y Juan Moreno", "Hecho con": "Unity y Maya", Clase: "Animación 3D y dinámicas" }} /></div>
+  <div class="cap"><h3>{t("La idea", "The idea")}</h3><p>{t("Batería, bajo, piano, voz y saxofón tienen cada uno su propio músico. Todos se mueven cuando tocan.", "Drums, bass, piano, vocals and saxophone each have their own musician. They all move when they play.")}</p></div>
+  <div class="cap"><h3>{t("Mi parte", "My part")}</h3><p>{t("Coordiné al equipo, modelé el escenario y construí la experiencia y todas las interacciones. Mis compañeros animaron a los personajes.", "I coordinated the team, modeled the stage and built the experience and all the interactions. My teammates animated the characters.")}</p></div>
+  <div class="cap"><h3>{t("La canción", "The song")}</h3><p>{t("Orquesta nació con «Colombia Tierra Querida», de Lucho Bermúdez. Como esa canción tiene derechos de autor, para publicar el juego produje «Pueblo Feliz», una canción propia hecha con Google Flow Music. Con ella llegó un músico más: el bajista.", "Orquesta began with “Colombia Tierra Querida” by Lucho Bermúdez. Because that song is copyrighted, I produced “Pueblo Feliz”, my own song made with Google Flow Music, to publish the game. It brought one more musician: the bassist.")}</p></div>
 </section>
 <script>import "./escena.js";</script>

@@ -27,9 +27,18 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <button type="button" id="pantalla" hidden>Pantalla completa</button>
 <script src="Build/Web.loader.js"></script>
 <script>
+// mismo idioma que el resto del sitio: el elegido o el del navegador
+let en = false;
+try { en = (localStorage.idioma || ((navigator.languages || [navigator.language]).map(l => l.slice(0, 2).toLowerCase()).find(l => l == "es" || l == "en") ?? "en")) == "en"; } catch {}
+const di = (es, ingles) => en ? ingles : es;
+if (en) {
+  document.documentElement.lang = "en"; document.title = "Conduct the band · Orquesta · Dilan Garces";
+  document.querySelector("#carga b").textContent = "Setting the stage"; document.querySelector("#pantalla").textContent = "Full screen"; document.querySelector("canvas").setAttribute("aria-label", "Orchestra game");
+  const a = document.querySelector("a"); a.href = "/en/orquesta/"; a.textContent = "Back to Orquesta";
+}
 const carga = document.querySelector("#carga"), texto = carga.querySelector("b"), boton = document.querySelector("#pantalla"), lienzo = document.querySelector("canvas");
-const falla = m => { console.error(m); carga.classList.remove("lista"); texto.textContent = "El juego no pudo abrir en este navegador"; };
-if (matchMedia("(pointer:coarse)").matches) texto.textContent = "El juego funciona en computador";
+const falla = m => { console.error(m); carga.classList.remove("lista"); texto.textContent = di("El juego no pudo abrir en este navegador", "The game could not open in this browser"); };
+if (matchMedia("(pointer:coarse)").matches) texto.textContent = di("El juego funciona en computador", "The game runs on a computer");
 else createUnityInstance(document.querySelector("canvas"), {
   dataUrl: "Build/Web.data.unityweb", frameworkUrl: "Build/Web.framework.js.unityweb", codeUrl: "Build/Web.wasm.unityweb",
   streamingAssetsUrl: "StreamingAssets", companyName: "DefaultCompany", productName: "OrquestaInteractiva", productVersion: "0.1.0",

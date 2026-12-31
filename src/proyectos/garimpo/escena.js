@@ -1,17 +1,17 @@
 // Garimpo: vuelo sobre la selva
-import { $, $$, quieto, entre, suave, recorrido, ritmo, bucle, cargaImagen } from "../../lib/util.js";
+import { $, $$, quieto, entre, suave, recorrido, ritmo, bucle, cargaImagen, di } from "../../lib/util.js";
 import { pantallaGL } from "../../lib/pantalla-gl.js";
 import { CLAROS } from "./claros.js";
 import { M } from "./medios.js";
 
 /* Tres métodos sobre la misma foto */
 const MET = [
-  ["Umbral de luz", "1000-umbral", "Separar por luz llenó la selva de puntos: las copas de los árboles también brillan. Imagen recreada para esta página."],
-  ["Color", "1000-hsv", "Descartar el verde encontró la mina, con bordes sucios y partes de más."],
-  ["U-Net", "1000-rayosx", "La red neuronal dio el contorno más limpio."]
+  [di("Umbral de luz", "Light threshold"), "1000-umbral", di("Separar por luz llenó la selva de puntos: las copas de los árboles también brillan. Imagen recreada para esta página.", "Splitting by light filled the forest with dots: treetops shine too. Image recreated for this page.")],
+  ["Color", "1000-hsv", di("Descartar el verde encontró la mina, con bordes sucios y partes de más.", "Removing green found the mine, with rough edges and extra bits.")],
+  ["U-Net", "1000-rayosx", di("La red neuronal dio el contorno más limpio.", "The neural network gave the cleanest outline.")]
 ], pr = $(".prueba");
 $(".metodos", pr).innerHTML = MET.map((m, i) => `<button type="button" data-i="${i}">${m[0]}</button>`).join("");
-const metodo = i => { $("img", pr).src = M[MET[i][1]]; $("img", pr).alt = "Resultado con " + MET[i][0]; $("p", pr).textContent = MET[i][2]; $$("button", pr).forEach((b, j) => b.setAttribute("aria-pressed", i == j)); };
+const metodo = i => { $("img", pr).src = M[MET[i][1]]; $("img", pr).alt = di("Resultado con ", "Result with ") + MET[i][0]; $("p", pr).textContent = MET[i][2]; $$("button", pr).forEach((b, j) => b.setAttribute("aria-pressed", i == j)); };
 $$("button", pr).forEach(b => b.onclick = () => metodo(+b.dataset.i)); metodo(0);
 
 /* Escena */
@@ -48,7 +48,7 @@ async function cruza(i) { // las nubes tapan, cambia la foto, las nubes se abren
   gl?.textura("F", 0, f); gl?.textura("M", 1, m); hayFoto = i < 0 ? 0 : 1;
   if (!gl) esc.style.background = `url(${f.src}) center/cover`;
   dentro = i; linea = lineaMeta = 0; rango.value = 0; den.hidden = i < 0; claros.hidden = i >= 0;
-  if (i >= 0) { $("p b", den).textContent = CLAROS[i].mina; $("p", den).classList.remove("on"); espera(500).then(() => { lineaMeta = .5; rango.value = 500; $("p", den).classList.add("on"); rango.focus({ preventScroll: true }); }); }
+  if (i >= 0) { $("p b", den).textContent = di(CLAROS[i].mina, CLAROS[i].mina.replace(",", ".").replace(/\s/, "")); $("p", den).classList.remove("on"); espera(500).then(() => { lineaMeta = .5; rango.value = 500; $("p", den).classList.add("on"); rango.focus({ preventScroll: true }); }); }
   else bots[ultimo].focus({ preventScroll: true });
   sec.classList.remove("cruza"); tapando = false;
 }

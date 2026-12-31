@@ -1,34 +1,36 @@
 ---
 import "./estilo.css";
 import Datos from "../../partes/Datos.astro";
+import { idioma } from "../../idioma.js";
+const { en, t } = idioma(Astro);
 ---
 <section class="viaje portada">
   <div class="esc">
     <h1>Feelsong</h1>
     <canvas class="show" aria-hidden="true"></canvas>
     <canvas class="mundo3d" aria-hidden="true"></canvas>
-    <p class="paso p1">Una canción cambia de emoción mientras suena.</p>
-    <p class="paso p2">El escenario puede cambiar con ella.</p>
-    <div class="puerta"><p>El show se vive con sonido.</p>
-      <button type="button" class="boton abre">Activar sonido</button><button type="button" class="mudo">Ver sin sonido</button></div>
-    <button type="button" class="sonido" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Activar sonido</span></button>
+    <p class="paso p1">{t("Una canción cambia de emoción mientras suena.", "A song changes emotion as it plays.")}</p>
+    <p class="paso p2">{t("El escenario puede cambiar con ella.", "The stage can change with it.")}</p>
+    <div class="puerta"><p>{t("El show se vive con sonido.", "The show is best with sound.")}</p>
+      <button type="button" class="boton abre">{t("Activar sonido", "Turn sound on")}</button><button type="button" class="mudo">{t("Ver sin sonido", "Watch without sound")}</button></div>
+    <button type="button" class="sonido" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>{t("Activar sonido", "Turn sound on")}</span></button>
   </div>
 </section>
 <section class="tablero">
-  <h2 class="oculto">El tablero</h2>
-  <p class="ahora"><span>Ahora suena</span><strong></strong></p>
-  <canvas class="cinta" role="img" aria-label="La canción completa, coloreada por emoción: triste, neutral y alegre"></canvas>
+  <h2 class="oculto">{t("El tablero", "The dashboard")}</h2>
+  <p class="ahora"><span>{t("Ahora suena", "Now playing")}</span><strong></strong></p>
+  <canvas class="cinta" role="img" aria-label={t("La canción completa, coloreada por emoción: triste, neutral y alegre", "The whole song, colored by emotion: sad, neutral and happy")}></canvas>
   <div class="medidas">
-    <p><strong class="m-tempo"></strong><span>Tempo, pulsos por minuto</span></p>
-    <p><strong class="m-brillo"></strong><span>Brillo, en hercios</span></p>
-    <p><strong class="m-textura"></strong><span>Textura, de suave a áspera</span></p>
+    <p><strong class="m-tempo"></strong><span>{t("Tempo, pulsos por minuto", "Tempo, beats per minute")}</span></p>
+    <p><strong class="m-brillo"></strong><span>{t("Brillo, en hercios", "Brightness, in hertz")}</span></p>
+    <p><strong class="m-textura"></strong><span>{t("Textura, de suave a áspera", "Texture, from smooth to rough")}</span></p>
   </div>
 </section>
 <section class="info">
-  <div class="resumen"><h2>Diseñé un show que cambia de color y de forma con la emoción de la canción.</h2>
-    <Datos datos={{ "Mi papel": "El tablero y toda la parte visual", Equipo: "Edward trabajó el modelo", "Hecho con": "Python, scikit-learn y Canvas", Código: "Privado" }} /></div>
-  <div class="cap"><h3>El reto</h3><p>Un modelo puede decir "esta canción es triste", pero eso no sirve en un concierto. Había que convertirlo en algo que el público viera.</p></div>
-  <div class="cap"><h3>La decisión</h3><p>El tablero no tiene controles complicados. Lo pensamos para que lo maneje la misma persona que está cantando.</p></div>
-  <div class="cap"><h3>Lo difícil</h3><p>Al principio, el modelo casi no reconocía cierto tipo de canciones. Edward ajustó el entrenamiento para que esas equivocaciones le costaran más.</p></div>
+  <div class="resumen"><h2>{t("Diseñé un show que cambia de color y de forma con la emoción de la canción.", "I designed a show that changes color and shape with the emotion of the song.")}</h2>
+    <Datos datos={en ? { "My role": "The dashboard and all the visuals", Team: "Edward worked on the model", "Made with": "Python, scikit-learn and Canvas", Code: "Private" } : { "Mi papel": "El tablero y toda la parte visual", Equipo: "Edward trabajó el modelo", "Hecho con": "Python, scikit-learn y Canvas", Código: "Privado" }} /></div>
+  <div class="cap"><h3>{t("El reto", "The challenge")}</h3><p>{t(`Un modelo puede decir "esta canción es triste", pero eso no sirve en un concierto. Había que convertirlo en algo que el público viera.`, `A model can say "this song is sad", but that is no use at a concert. It had to become something the audience could see.`)}</p></div>
+  <div class="cap"><h3>{t("La decisión", "The decision")}</h3><p>{t("El tablero no tiene controles complicados. Lo pensamos para que lo maneje la misma persona que está cantando.", "The dashboard has no complicated controls. We designed it to be run by the same person who is singing.")}</p></div>
+  <div class="cap"><h3>{t("Lo difícil", "The hard part")}</h3><p>{t("Al principio, el modelo casi no reconocía cierto tipo de canciones. Edward ajustó el entrenamiento para que esas equivocaciones le costaran más.", "At first, the model barely recognized a certain type of song. Edward adjusted the training so those mistakes would cost it more.")}</p></div>
 </section>
 <script>import "./escena.js";</script>

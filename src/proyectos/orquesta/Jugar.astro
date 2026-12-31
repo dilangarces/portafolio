@@ -1,6 +1,8 @@
 ---
+import { idioma } from "../../idioma.js";
+const { t } = idioma(Astro);
 // Llamado a jugar. El juego pide teclado: en pantallas táctiles lleva al video de una partida.
 ---
-<a class="jugar con-teclado" href="/orquesta/juego/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8L17.6 10z" /></svg>Dirigir la banda</a>
-<a class="jugar sin-teclado" href="#partida">Ver una partida</a>
-<p class="sin-teclado">Para jugar, abre esta página en un computador.</p>
+<a class="jugar con-teclado" href="/orquesta/juego/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8L17.6 10z" /></svg>{t("Dirigir la banda", "Conduct the band")}</a>
+<a class="jugar sin-teclado" href="#partida">{t("Ver una partida", "Watch a playthrough")}</a>
+<p class="sin-teclado">{t("Para jugar, abre esta página en un computador.", "To play, open this page on a computer.")}</p>

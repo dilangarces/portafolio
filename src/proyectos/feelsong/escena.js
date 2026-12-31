@@ -1,5 +1,5 @@
 // Feelsong: del silencio al show
-import { $, $$, quieto, entre, suave, recorrido, ritmo, bucle } from "../../lib/util.js";
+import { $, $$, quieto, entre, suave, recorrido, ritmo, bucle, di } from "../../lib/util.js";
 import { Cancion, EMOCIONES, coloresEn, pintaShow } from "./cancion.js";
 
 const sec = $(".viaje"), h1 = $("h1", sec), c = $(".mundo3d", sec), show = $(".show", sec), puerta = $(".puerta", sec), pasos = $$(".paso", sec), son = $(".sonido", sec);
@@ -10,7 +10,7 @@ const mover = e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / inner
 // el 3D se baja aparte, para que el título aparezca de inmediato
 const medir = ritmo(k => mundo?.escala(k));
 import("./mundo.js").then(async m => { const w = m.creaMundo(c); await w?.lista; mundo = w; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("listo"))); });
-const rotula = () => { son.setAttribute("aria-pressed", Cancion.suena); $("span", son).textContent = Cancion.suena ? "Quitar sonido" : "Activar sonido"; };
+const rotula = () => { son.setAttribute("aria-pressed", Cancion.suena); $("span", son).textContent = Cancion.suena ? di("Quitar sonido", "Turn sound off") : di("Activar sonido", "Turn sound on"); };
 // el show se abre cuando la persona lo pide; si sigue bajando, se abre igual, en silencio
 $(".abre", puerta).onclick = async () => { pidio = true; await Cancion.activa(); rotula(); };
 $(".mudo", puerta).onclick = () => { pidio = true; };
@@ -43,6 +43,6 @@ bucle(tab, t => {
   x.globalAlpha = 1; x.fillStyle = "#fff"; x.fillRect(s / Cancion.LARGO * w, 0, 2, h);
   if (e != antes) { antes = e; pal.textContent = EMOCIONES[e].nombre; pal.style.color = { triste: "#5f97e4", neutral: "#a9bad3", alegre: "#FF9500" }[e]; $(".m-tempo").textContent = EMOCIONES[e].tempo; }
   if (t - lento > .3) { lento = t; Cancion.niveles(s, n); let a = 0, b = 0, z = 0; n.forEach((v, i) => { a += v * 440 * 2 ** ((28 + i / 31 * 72 - 69) / 12); b += v; if (i > 25) z += v; });
-    $(".m-brillo").textContent = Math.round(a / b / 10) * 10; $(".m-textura").textContent = (z / b).toFixed(2).replace(".", ","); }
+    $(".m-brillo").textContent = Math.round(a / b / 10) * 10; $(".m-textura").textContent = (z / b).toFixed(2).replace(".", di(",", ".")); }
 });
 addEventListener("pagehide", () => { Cancion.calla(); rotula(); });

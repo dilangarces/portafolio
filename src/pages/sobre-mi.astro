@@ -1,30 +1,42 @@
 ---
 import Base from "../partes/Base.astro";
 import Datos from "../partes/Datos.astro";
+import { idioma } from "../idioma.js";
 import foto from "../medios/dilan.webp?url";
 
-// ---- Textos de la página: se cambian aquí ----
-const titulo = "Estudio Ingeniería en Multimedia y me gusta estar donde la técnica se junta con lo visual.";
-const parrafos = [
+const { en, t, ruta } = idioma(Astro);
+// ---- Textos de la página: se cambian aquí, en español y en inglés ----
+const titulo = t("Estudio Ingeniería en Multimedia y me gusta estar donde la técnica se junta con lo visual.", "I study Multimedia Engineering and like working where the technical meets the visual.");
+const parrafos = en ? [
+  "Each project has taught me something different. In Garimpo I trained models that find mines in the rainforest and learned to make decisions with data. In Rockey I led a voice-controlled game and put technical ideas to the test. In Feelsong I designed the show for a song, and in Orquesta I led the team.",
+  "Before that, I spent almost three years at Mercado Libre supporting sellers across Latin America. There I learned to put the customer first and saw from the inside how a large business works.",
+  "Today I am designing three websites for event companies that want to stand out abroad. I am interested in computer vision, interactive experiences, and audio and video production, and I am looking for my first opportunity on a team that brings technology and content together. In 2027 I will continue Garimpo as my thesis."
+] : [
   "Cada proyecto me ha enseñado algo distinto. En Garimpo entrené modelos que encuentran minas en la selva y aprendí a decidir con datos. En Rockey dirigí un juego que se controla con la voz y puse a prueba ideas técnicas. En Feelsong diseñé el show de una canción y en Orquesta lideré al equipo.",
   "Antes trabajé casi tres años en Mercado Libre atendiendo a vendedores de Latinoamérica. Ahí aprendí a poner al cliente primero y vi desde adentro cómo funciona un negocio grande.",
   "Hoy diseño tres páginas web para empresas de eventos que quieren destacar fuera del país. Me interesan la visión por computador, las experiencias interactivas y la producción de audio y video, y busco mi primera oportunidad en un equipo que junte tecnología y contenido. En 2027 continúo Garimpo como tesis."
 ];
-const datos = {
+const contacto = `<a href="mailto:hola@dilangarces.com">hola@dilangarces.com</a>, <a href="https://github.com/dilangarces" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/dilangaor" target="_blank" rel="noopener">LinkedIn</a>`;
+const datos = en ? {
+  Education: "Multimedia Engineering, tenth semester<br>Universidad Militar Nueva Granada",
+  Work: "Mercado Libre, 2024 to 2026",
+  City: "Bogotá",
+  Contact: contacto
+} : {
   Estudio: "Ingeniería en Multimedia, décimo semestre<br>Universidad Militar Nueva Granada",
   Trabajo: "Mercado Libre, 2024 a 2026",
   Ciudad: "Bogotá",
-  Contacto: `<a href="mailto:hola@dilangarces.com">hola@dilangarces.com</a>, <a href="https://github.com/dilangarces" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/dilangaor" target="_blank" rel="noopener">LinkedIn</a>`
+  Contacto: contacto
 };
 ---
-<Base titulo="Sobre mí" descripcion="Dilan Garces estudia Ingeniería en Multimedia en Bogotá y trabaja donde la técnica se junta con lo visual." vista="sobre-mi">
+<Base titulo={t("Sobre mí", "About")} descripcion={t("Dilan Garces estudia Ingeniería en Multimedia en Bogotá y trabaja donde la técnica se junta con lo visual.", "Dilan Garces studies Multimedia Engineering in Bogotá and works where the technical meets the visual.")} vista="sobre-mi">
   <article class="sobre">
     <img class="retrato" src={foto} alt="Dilan Garces" width="960" height="1200">
     <div class="texto">
       <h1>{titulo}</h1>
       {parrafos.map(p => <p>{p}</p>)}
       <Datos datos={datos} />
-      <a class="boton" href="/contacto/">Contáctame</a>
+      <a class="boton" href={ruta("/contacto/")}>{t("Contáctame", "Contact me")}</a>
     </div>
   </article>
 </Base>

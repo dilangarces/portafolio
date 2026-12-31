@@ -2,7 +2,7 @@
 import * as T from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { vinilo, microfono, audifonos, casete, nota } from "./objetos.js";
-import { quieto, entre, suave } from "../../lib/util.js";
+import { quieto, entre, suave, di } from "../../lib/util.js";
 
 const FILAS = 22, COL = 400, HIST = 40;
 export function creaMundo(c) {
@@ -17,7 +17,7 @@ export function creaMundo(c) {
   escena.add(luz, luz.target, colA, colB);
 
   const LUGAR = [[-4.4, -.8, -.5], [3.1, -.1, -1.6], [-2.5, -.7, -8], [2.9, 1.1, -10.5], [-2.9, 1, -17], [3.2, -.4, -19]], ALZA = [-3.2, 4.6, -2.5, 0, 0, 0];
-  const objs = [vinilo("#e8501f", "#fff1dc", "Lado A"), microfono(), audifonos(), casete(), nota(), vinilo("#2f7fd6", "#eef6ff", "Lado B")].map((o, i) => {
+  const objs = [vinilo("#e8501f", "#fff1dc", di("Lado A", "Side A")), microfono(), audifonos(), casete(), nota(), vinilo("#2f7fd6", "#eef6ff", di("Lado B", "Side B"))].map((o, i) => {
     const mats = new Set(); o.traverse(m => m.material && mats.add(m.material)); for (const m of mats) { m.transparent = true; for (const k of ["map", "normalMap"]) if (m[k]) r.initTexture(m[k]); } escena.add(o); o.rotation.order = "YXZ";
     return { o, i, mats: [...mats], carretes: o.children.filter(k => k.name == "carrete") };
   });

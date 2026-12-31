@@ -133,10 +133,12 @@ En Mac, después de preparar los archivos, `Ver el sitio.command` abre el result
 | Contacto | `src/pages/contacto.astro` |
 | Un proyecto | `src/proyectos/<nombre>/Pagina.astro` y `datos.js` |
 
+El sitio está en español (`/`) y en inglés (`/en/`), y abre en el idioma del navegador. Cada texto lleva sus dos versiones juntas, como `t("Hola", "Hi")` en las páginas o `di("Hola", "Hi")` en las escenas: al cambiar una, cambia la otra. En `datos.js`, el inglés va en `en`.
+
 <details>
 <summary>Agregar un proyecto</summary>
 
-Cada proyecto tiene su carpeta en `src/proyectos/`, con su página, su estilo, su escena y sus `medios/`. Para agregar uno, copia una carpeta, inclúyela en `src/proyectos/index.js` y crea su archivo en `src/pages/`.
+Cada proyecto tiene su carpeta en `src/proyectos/`, con su página, su estilo, su escena y sus `medios/`. Para agregar uno, copia una carpeta, inclúyela en `src/proyectos/index.js` y crea su archivo en `src/pages/` y en `src/pages/en/`.
 
 </details>
 

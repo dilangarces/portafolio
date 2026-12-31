@@ -1,10 +1,10 @@
-import { entre, suave } from "../../lib/util.js";
+import { entre, suave, di } from "../../lib/util.js";
 // Canción de muestra: tres partes de 12 segundos, compuestas con código.
 // Sirve igual con sonido o sin él: las ondas salen de las mismas notas.
 export const EMOCIONES = {
-  triste:  { nombre: "Triste", manchas: ["#0B1F3A", "#1F4E8C", "#2B5FA8", "#7AA8E0"], onda: "#FFD27A", tempo: 64 },
+  triste:  { nombre: di("Triste", "Sad"), manchas: ["#0B1F3A", "#1F4E8C", "#2B5FA8", "#7AA8E0"], onda: "#FFD27A", tempo: 64 },
   neutral: { nombre: "Neutral", manchas: ["#4C5F78", "#92A6C4", "#7d8a86", "#B7A98F"], onda: "#FFAFD2", tempo: 88 },
-  alegre:  { nombre: "Alegre", manchas: ["#C42500", "#FF9500", "#FFD700", "#FF3D7A"], onda: "#7ED8FF", tempo: 120 }
+  alegre:  { nombre: di("Alegre", "Happy"), manchas: ["#C42500", "#FF9500", "#FFD700", "#FF3D7A"], onda: "#7ED8FF", tempo: 120 }
 };
 export const Cancion = (() => {
   const LARGO = 36, B = 32, ev = [], nota = n => 440 * 2 ** ((n - 69) / 12);

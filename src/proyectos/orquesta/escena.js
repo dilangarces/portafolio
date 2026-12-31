@@ -1,5 +1,5 @@
 // Orquesta: el teatro se va encendiendo músico por músico hasta que toca toda la banda
-import { $, $$, quieto, entre, suave, recorrido, bucle } from "../../lib/util.js";
+import { $, $$, quieto, entre, suave, recorrido, bucle, di } from "../../lib/util.js";
 import { MUS, PISTAS } from "./musicos.js";
 const sec = $(".sala"), palcos = $$(".palco", sec), todos = $(".todos", sec), h1 = $("h1", sec), lema = $(".lema", sec), turno = $(".turno", sec), accion = $(".accion", sec), son = $(".sonido", sec);
 const luz = MUS.map(() => 0), encendido = MUS.map(() => true);
@@ -14,7 +14,7 @@ const COLA = .1, BUCLE = 32 * 60 / 88, BASE = { Bateria: .4, Bajo: .4 }; // desd
 let ctx = null, gan = [], quiere = true, cargando = null;
 try { quiere = sessionStorage.sinSonido != "si"; } catch {}
 const suena = () => quiere && gan.length > 0 && ctx.state == "running";
-const rotula = t => { son.setAttribute("aria-pressed", suena()); $("span", son).textContent = t || (suena() ? "Quitar sonido" : "Activar sonido"); };
+const rotula = t => { son.setAttribute("aria-pressed", suena()); $("span", son).textContent = t || (suena() ? di("Quitar sonido", "Turn sound off") : di("Activar sonido", "Turn sound on")); };
 const prepara = () => cargando ??= (async () => {
   const bufs = await Promise.all(MUS.map(async m => ctx.decodeAudioData(await (await fetch(PISTAS[m.pista])).arrayBuffer())));
   const t = ctx.currentTime + .05;
@@ -27,8 +27,8 @@ async function enciende() {
   if (ctx.state != "running") await new Promise(r => setTimeout(r, 120));
   if (ctx.state != "running") return; // el navegador espera un gesto
   quita();
-  try { if (!gan.length) { rotula("Cargando sonido"); await prepara(); } if (!libre()) ctx.suspend(); rotula(); }
-  catch { cargando = null; rotula("No se pudo cargar el sonido"); }
+  try { if (!gan.length) { rotula(di("Cargando sonido", "Loading sound")); await prepara(); } if (!libre()) ctx.suspend(); rotula(); }
+  catch { cargando = null; rotula(di("No se pudo cargar el sonido", "The sound could not load")); }
 }
 const GESTOS = ["pointerdown", "pointerup", "keydown", "touchend"], gesto = e => { if (!son.contains(e.target) && libre()) enciende(); };
 const quita = () => GESTOS.forEach(g => removeEventListener(g, gesto));

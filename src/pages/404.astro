@@ -1,6 +1,8 @@
 ---
 import Base from "../partes/Base.astro";
+import { idioma } from "../idioma.js";
+const { t, ruta } = idioma(Astro);
 ---
-<Base titulo="Página no encontrada" descripcion="Esta página no existe." vista="contacto" indexar={false}>
-  <section class="contacto"><h1>Esta página no existe.</h1><p><a class="boton" href="/">Ver los proyectos</a></p></section>
+<Base titulo={t("Página no encontrada", "Page not found")} descripcion={t("Esta página no existe.", "This page does not exist.")} vista="contacto" indexar={false}>
+  <section class="contacto"><h1>{t("Esta página no existe.", "This page does not exist.")}</h1><p><a class="boton" href={ruta("/")}>{t("Ver los proyectos", "See the projects")}</a></p></section>
 </Base>

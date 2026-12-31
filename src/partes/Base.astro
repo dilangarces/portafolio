@@ -2,22 +2,32 @@
 import "@fontsource-variable/inter-tight/wght.css";
 import "../estilos/general.css";
 import { PROYECTOS } from "../proyectos/index.js";
+import { idioma } from "../idioma.js";
 const { titulo, descripcion, vista, tema = "papel", escena = false, carga = false, indexar = true } = Astro.props;
-const url = new URL(Astro.url.pathname, Astro.site).href, enlace = r => Astro.url.pathname == r ? "page" : undefined;
-const nombreCompleto = titulo ? `${titulo} · Dilan Garces` : "Dilan Garces, Ingeniería en Multimedia";
+const { en, t, ruta, aqui, otra } = idioma(Astro), abs = r => new URL(r, Astro.site).href;
+const url = abs(aqui), enlace = r => aqui == ruta(r) ? "page" : undefined, carrera = t("Ingeniería en Multimedia", "Multimedia Engineering");
+const nombreCompleto = titulo ? `${titulo} · Dilan Garces` : `Dilan Garces, ${carrera}`;
 const persona = { "@context": "https://schema.org", "@type": "Person", name: "Dilan Garces", url: "https://dilangarces.com/", email: "mailto:hola@dilangarces.com", address: { "@type": "PostalAddress", addressLocality: "Bogotá", addressCountry: "CO" }, sameAs: ["https://github.com/dilangarces", "https://www.linkedin.com/in/dilangaor"] };
 ---
 <!doctype html>
-<html lang="es">
+<html lang={en ? "en" : "es"}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script is:inline define:vars={{ otra, lengua: en ? "en" : "es" }}>
+    // Idioma: el que la persona eligió o, si no, el primero de su navegador entre español e inglés.
+    // Los buscadores no se redirigen, para que encuentren las dos versiones.
+    try {
+      const pide = localStorage.idioma || ((navigator.languages || [navigator.language]).map(l => l.slice(0, 2).toLowerCase()).find(l => l == "es" || l == "en") ?? "en");
+      if (pide != lengua && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) { document.documentElement.style.visibility = "hidden"; location.replace(otra + location.search + location.hash); }
+    } catch {}
+  </script>
   <title>{nombreCompleto}</title>
   <meta name="description" content={descripcion}>
-  {indexar ? <link rel="canonical" href={url}> : <meta name="robots" content="noindex">}
+  {indexar ? <><link rel="canonical" href={url}><link rel="alternate" hreflang="es" href={abs(en ? otra : aqui)}><link rel="alternate" hreflang="en" href={abs(en ? aqui : otra)}><link rel="alternate" hreflang="x-default" href={abs(en ? aqui : otra)}></> : <meta name="robots" content="noindex">}
   <link rel="icon" href="/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icono.png">
-  <meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
+  <meta property="og:type" content="website"><meta property="og:locale" content={t("es_CO", "en_US")}>
   <meta property="og:title" content={nombreCompleto}><meta property="og:description" content={descripcion}>
   <meta property="og:url" content={url}><meta property="og:image" content="https://dilangarces.com/compartir.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -27,7 +37,7 @@ const persona = { "@context": "https://schema.org", "@type": "Person", name: "Di
     const h = document.documentElement; h.classList.add("js");
     try { h.dataset.modo = sessionStorage.modo || (innerWidth < 720 ? "lista" : "galeria"); if (sessionStorage.cargado) h.classList.add("cargado"); } catch { h.dataset.modo = "lista"; }
     // la pieza que se abre crece hasta ser la página
-    const idDe = u => { const i = u && new URL(u).pathname.split("/")[1]; return ids.includes(i) ? i : ""; };
+    const idDe = u => { const i = u && new URL(u).pathname.replace(/^\/en\//, "/").split("/")[1]; return ids.includes(i) ? i : ""; };
     addEventListener("pageswap", e => {
       if (!e.viewTransition) return; e.viewTransition.ready?.catch(() => {});
       const id = idDe(e.activation?.entry?.url), c = id && h.dataset.modo == "galeria" && document.querySelector(`.pieza[data-id=${id}] .cuerpo`);
@@ -43,22 +53,24 @@ const persona = { "@context": "https://schema.org", "@type": "Person", name: "Di
   </script>
 </head>
 <body data-vista={vista} data-tema={tema} class:list={[escena && "en-escena"]}>
-  <a class="salta" href="#vista">Ir al contenido</a>
-  {carga && <div id="carga" role="status" aria-label="Cargando"><p><span>Dilan Garces</span><span>Ingeniería en Multimedia</span><span>Bogotá</span></p><b aria-hidden="true">0</b></div>}
+  <a class="salta" href="#vista">{t("Ir al contenido", "Skip to content")}</a>
+  {carga && <div id="carga" role="status" aria-label={t("Cargando", "Loading")}><p><span>Dilan Garces</span><span>{carrera}</span><span>Bogotá</span></p><b aria-hidden="true">0</b></div>}
   <header id="cabeza">
-    <a class="marca" href="/">Dilan Garces</a>
-    <span class="rol">Ingeniería en Multimedia, Bogotá</span>
-    <nav aria-label="Principal">
-      <a href="/" aria-current={enlace("/")}>Proyectos</a>
-      <a href="/sobre-mi/" aria-current={enlace("/sobre-mi/")}>Sobre mí</a>
-      <a href="/contacto/" aria-current={enlace("/contacto/")}>Contacto</a>
+    <a class="marca" href={ruta("/")}>Dilan Garces</a>
+    <span class="rol">{carrera}, Bogotá</span>
+    <nav aria-label={t("Principal", "Main")}>
+      <a href={ruta("/")} aria-current={enlace("/")}>{t("Proyectos", "Projects")}</a>
+      <a href={ruta("/sobre-mi/")} aria-current={enlace("/sobre-mi/")}>{t("Sobre mí", "About")}</a>
+      <a href={ruta("/contacto/")} aria-current={enlace("/contacto/")}>{t("Contacto", "Contact")}</a>
     </nav>
   </header>
   <main id="vista" tabindex="-1"><slot /></main>
   <footer id="pie">
-    <a href="mailto:hola@dilangarces.com"><span class="ancho">hola@dilangarces.com</span><span class="corto">Correo</span></a>
+    <a href="mailto:hola@dilangarces.com"><span class="ancho">hola@dilangarces.com</span><span class="corto">{t("Correo", "Email")}</span></a>
     <a href="https://github.com/dilangarces" target="_blank" rel="me noopener">GitHub</a>
     <a href="https://www.linkedin.com/in/dilangaor" target="_blank" rel="me noopener">LinkedIn</a>
+    <a class="idioma" href={otra} hreflang={en ? "es" : "en"} lang={en ? "es" : "en"} data-astro-prefetch="false">{en ? "Español" : "English"}</a>
   </footer>
+  <script is:inline>document.querySelector(".idioma").onclick = e => { try { localStorage.idioma = e.currentTarget.lang; } catch {} };</script>
 </body>
 </html>

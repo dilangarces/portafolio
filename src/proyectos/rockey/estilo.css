@@ -7,7 +7,7 @@
 .f2{font-size:clamp(20px,1.9vw,29px);line-height:1.25;letter-spacing:-.01em;max-width:18em}.f2 strong{display:block;font:800 clamp(64px,12vw,200px)/.95 Orbitron,sans-serif;letter-spacing:-.04em;color:#ff4a50;margin-bottom:14px;text-shadow:0 4px 40px #0009}
 .partida{position:relative;height:100svh;overflow:hidden;background:#0b0c0e;color:#fff}
 .cuadro,.cuadro video,.cuadro iframe{border:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.jugando::after{display:none}.jugando .mando{bottom:auto;top:calc(var(--alto) + 6px)}.jugando .jugar{min-height:44px;padding:0 20px;font-size:14px}
+.jugando::after,.jugando .voces{display:none}.jugando .mando{bottom:auto;top:calc(var(--alto) + 6px)}.jugando .jugar{min-height:44px;padding:0 20px;font-size:14px}
 .partida::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0000 20%,#0000 55%,#000b);pointer-events:none}
 .mando{position:absolute;z-index:1;left:var(--lado);right:var(--lado);bottom:92px;display:flex;flex-direction:column-reverse;align-items:center;gap:18px;text-align:center;font-size:18px;text-shadow:0 1px 12px #000}
 .jugar{min-height:64px;padding:0 36px;border:0;border-radius:99px;background:#fff;color:#0e1c2b;font:700 19px Orbitron,sans-serif;transition:scale .2s;box-shadow:0 10px 30px #0008}.jugar:hover{scale:1.05}

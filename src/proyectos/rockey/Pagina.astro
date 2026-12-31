@@ -1,6 +1,8 @@
 ---
 import "./estilo.css";
 import Datos from "../../partes/Datos.astro";
+import { idioma } from "../../idioma.js";
+const { en, t } = idioma(Astro);
 import inicio from "./medios/vuelo/000.webp?url";
 import discos from "./medios/discos-hd.mp4?url";
 import discosFoto from "./medios/discos-hd.webp?url";
@@ -11,22 +13,22 @@ import poster from "./medios/poster.webp?url";
   <div class="esc">
     <img class="base" src={inicio} alt="" width="1920" height="1080">
     <canvas aria-hidden="true"></canvas>
-    <video class="cerca" src={discos} poster={discosFoto} muted loop playsinline preload="metadata" aria-label="Los discos caen por la ranura, vistos muy de cerca"></video>
+    <video class="cerca" src={discos} poster={discosFoto} muted loop playsinline preload="metadata" aria-label={t("Los discos caen por la ranura, vistos muy de cerca", "Pucks fall through the slot, seen up close")}></video>
     <h1>Rockey</h1>
-    <p class="frase f1">400 discos, 60 segundos y ningún botón.</p>
-    <p class="frase f2"><strong>«Rojo»</strong>Dices un color y la plataforma se inclina hacia esa esquina.</p>
+    <p class="frase f1">{t("400 discos, 60 segundos y ningún botón.", "400 pucks, 60 seconds and no buttons.")}</p>
+    <p class="frase f2"><strong>{t("«Rojo»", "“Rojo”")}</strong>{t("Dices un color y la plataforma se inclina hacia esa esquina.", "Say a color in Spanish and the platform tilts toward that corner.")}</p>
   </div>
 </section>
 <section class="partida">
-  <div class="cuadro"><video src={partida} poster={poster} width="1280" height="720" muted loop playsinline aria-label="Partida real: la plataforma se inclina y los discos caen por las ranuras"></video></div>
-  <div class="mando"><button type="button" class="jugar" hidden>Jugar con la voz</button><p class="solo-chrome">Se juega con la voz en un computador, con Chrome.</p></div>
+  <div class="cuadro"><video src={partida} poster={poster} width="1280" height="720" muted loop playsinline aria-label={t("Partida real: la plataforma se inclina y los discos caen por las ranuras", "Real gameplay: the platform tilts and the pucks fall through the slots")}></video></div>
+  <div class="mando"><button type="button" class="jugar" hidden>{t("Jugar con la voz", "Play with your voice")}</button><p class="solo-chrome">{t("Se juega con la voz en un computador, con Chrome.", "Played by voice on a computer, using Chrome.")}</p>{en && <p class="voces">The game listens in Spanish: rojo, azul, verde or amarillo (red, blue, green or yellow).</p>}</div>
 </section>
 <section class="info">
   <canvas class="hielo" aria-hidden="true"></canvas>
-  <div class="resumen"><h2>Dirigí un juego que solo se maneja hablando y que responde sin salir del navegador.</h2>
-    <Datos datos={{ "Mi papel": "Dirección del equipo, voz, física, unión de los sistemas y coherencia visual", Equipo: "Simón Paipa y David Alvarado", "Hecho con": "TypeScript, Babylon.js, cannon-es y Vosk", Código: `<a href="https://github.com/dilangarces/rockey" target="_blank" rel="noopener">GitHub</a>` }} /></div>
-  <div class="cap"><h3>Lo difícil</h3><p>La primera versión enviaba la voz a un servicio en internet. La respuesta tardaba tanto que no se podía jugar.</p></div>
-  <div class="cap"><h3>La decisión</h3><p>Cambié a un modelo liviano que corre dentro del navegador y solo escucha las pocas palabras del juego.</p></div>
-  <div class="cap"><h3>El resultado</h3><p>Fue el mejor proyecto de Diseño III. Se jugó en la presentación sin errores.</p></div>
+  <div class="resumen"><h2>{t("Dirigí un juego que solo se maneja hablando y que responde sin salir del navegador.", "I led a game you control only by speaking, and it responds without leaving the browser.")}</h2>
+    <Datos datos={en ? { "My role": "Team lead, voice, physics, systems integration and visual consistency", Team: "Simón Paipa and David Alvarado", "Made with": "TypeScript, Babylon.js, cannon-es and Vosk", Code: `<a href="https://github.com/dilangarces/rockey" target="_blank" rel="noopener">GitHub</a>` } : { "Mi papel": "Dirección del equipo, voz, física, unión de los sistemas y coherencia visual", Equipo: "Simón Paipa y David Alvarado", "Hecho con": "TypeScript, Babylon.js, cannon-es y Vosk", Código: `<a href="https://github.com/dilangarces/rockey" target="_blank" rel="noopener">GitHub</a>` }} /></div>
+  <div class="cap"><h3>{t("Lo difícil", "The hard part")}</h3><p>{t("La primera versión enviaba la voz a un servicio en internet. La respuesta tardaba tanto que no se podía jugar.", "The first version sent the voice to an online service. The response took so long that the game was unplayable.")}</p></div>
+  <div class="cap"><h3>{t("La decisión", "The decision")}</h3><p>{t("Cambié a un modelo liviano que corre dentro del navegador y solo escucha las pocas palabras del juego.", "I switched to a lightweight model that runs inside the browser and listens only for the few words the game uses.")}</p></div>
+  <div class="cap"><h3>{t("El resultado", "The result")}</h3><p>{t("Fue el mejor proyecto de Diseño III. Se jugó en la presentación sin errores.", "It was the best project in Design III. It was played at the presentation without errors.")}</p></div>
 </section>
 <script>import "./escena.js";</script>

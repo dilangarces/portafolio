@@ -1,5 +1,6 @@
 // Los objetos de música, modelados con geometría real. Cada función devuelve un grupo de unas 2,6 unidades.
 import * as T from "three";
+import { di } from "../../lib/util.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
@@ -40,7 +41,7 @@ export function vinilo(fondo, tinta, lado) {
     x.fillStyle = fondo; x.fillRect(0, 0, w, w); x.translate(w / 2, w / 2); x.strokeStyle = x.fillStyle = tinta; x.textAlign = "center";
     x.lineWidth = 5; x.beginPath(); x.arc(0, 0, 474, 0, TAU); x.stroke(); x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 150, 0, TAU); x.stroke();
     x.font = `600 168px ${LETRA}`; x.letterSpacing = "-9px"; x.fillText("Feelsong", 0, -212); x.letterSpacing = "0px";
-    x.font = `500 54px ${LETRA}`; x.fillText(lado, -300, 18); x.fillText("33⅓", 300, 18); x.font = `500 46px ${LETRA}`; x.fillText("Triste, neutral, alegre", 0, 260); x.fillText("Estéreo", 0, 326);
+    x.font = `500 54px ${LETRA}`; x.fillText(lado, -300, 18); x.fillText("33⅓", 300, 18); x.font = `500 46px ${LETRA}`; x.fillText(di("Triste, neutral, alegre", "Sad, neutral, happy"), 0, 260); x.fillText(di("Estéreo", "Stereo"), 0, 326);
   });
   const papel = mat("#ffffff", { map: etiqueta, roughness: .72 });
   const disco = z => { const g = new T.RingGeometry(.036, .452, 128, 1); if (z < 0) g.rotateY(Math.PI); return g.translate(0, 0, z); };
@@ -98,7 +99,7 @@ export function casete() {
   const caja = new T.ExtrudeGeometry(f, { depth: .2, bevelEnabled: true, bevelSize: .022, bevelThickness: .022, bevelSegments: 6, curveSegments: 48 }).translate(0, 0, -.1);
   const naranja = mat("#f47a1c", { roughness: .34, clearcoat: .4, clearcoatRoughness: .25 }), blanco = mat("#f4efe4", { roughness: .4 }), cromo = mat("#c8cbd0", { metalness: 1, roughness: .28 });
   const papel = lienzo(2048, 1024, (x, W, H) => {
-    x.fillStyle = "#f6efdf"; x.fillRect(0, 0, W, H); x.fillStyle = "#15253f"; x.fillRect(0, 0, W, 250); x.fillStyle = "#f6efdf"; x.font = `600 150px ${LETRA}`; x.letterSpacing = "-6px"; x.fillText("Feelsong", 70, 178); x.letterSpacing = "0px"; x.font = `500 76px ${LETRA}`; x.textAlign = "right"; x.fillText("Lado A, 60 min", W - 70, 158);
+    x.fillStyle = "#f6efdf"; x.fillRect(0, 0, W, H); x.fillStyle = "#15253f"; x.fillRect(0, 0, W, 250); x.fillStyle = "#f6efdf"; x.font = `600 150px ${LETRA}`; x.letterSpacing = "-6px"; x.fillText("Feelsong", 70, 178); x.letterSpacing = "0px"; x.font = `500 76px ${LETRA}`; x.textAlign = "right"; x.fillText(di("Lado A, 60 min", "Side A, 60 min"), W - 70, 158);
     ["#1F4E8C", "#92A6C4", "#FF9500", "#FF3D7A"].forEach((c, i) => { x.fillStyle = c; x.fillRect(0, H - 184 + i * 46, W, 46); });
   });
   const e = new T.Shape(), a = 1.1, t = .56, b = -.44, q = .06; e.moveTo(-a + q, b); e.lineTo(a - q, b); e.quadraticCurveTo(a, b, a, b + q); e.lineTo(a, t - q); e.quadraticCurveTo(a, t, a - q, t); e.lineTo(-a + q, t); e.quadraticCurveTo(-a, t, -a, t - q); e.lineTo(-a, b + q); e.quadraticCurveTo(-a, b, -a + q, b);

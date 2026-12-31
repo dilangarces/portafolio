@@ -1,6 +1,8 @@
 ---
 import "./estilo.css";
 import Datos from "../../partes/Datos.astro";
+import { idioma } from "../../idioma.js";
+const { en, t } = idioma(Astro);
 import { CLAROS } from "./claros.js";
 import { M } from "./medios.js";
 ---
@@ -9,30 +11,30 @@ import { M } from "./medios.js";
   <div class="esc">
     <canvas aria-hidden="true"></canvas>
     <h1>Garimpo</h1>
-    <p class="baja">Bajo las nubes hay algo que no debería estar ahí. Baja.</p>
-    <div class="claros">{CLAROS.map((c, i) => <button type="button" data-i={i} style={`left:${c.x}%;top:${c.y}%;--t:${c.t}`} aria-label={`Entrar en la foto ${i + 1}: ${c.mina} es mina`}><img data-src={M[c.n]} alt="" width="1280" height="720"><img class="rx" data-src={M[c.n + "-rayosx"]} alt="" width="1280" height="720"></button>)}</div>
-    <p class="guia">Entra en un claro</p>
+    <p class="baja">{t("Bajo las nubes hay algo que no debería estar ahí. Baja.", "Under the clouds there is something that should not be there. Scroll down.")}</p>
+    <div class="claros">{CLAROS.map((c, i) => <button type="button" data-i={i} style={`left:${c.x}%;top:${c.y}%;--t:${c.t}`} aria-label={t(`Entrar en la foto ${i + 1}: ${c.mina} es mina`, `Open photo ${i + 1}: ${c.mina.replace(",", ".").replace(/\s/, "")} is mine`)}><img data-src={M[c.n]} alt="" width="1280" height="720"><img class="rx" data-src={M[c.n + "-rayosx"]} alt="" width="1280" height="720"></button>)}</div>
+    <p class="guia">{t("Entra en un claro", "Enter a clearing")}</p>
     <div class="dentro" hidden>
-      <input type="range" min="0" max="1000" value="0" aria-label="Rayos X: cuánto de la foto se revisa">
+      <input type="range" min="0" max="1000" value="0" aria-label={t("Rayos X: cuánto de la foto se revisa", "X-ray: how much of the photo is scanned")}>
       <div class="zona" aria-hidden="true"></div>
       <i class="mango" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
-      <p><b></b> de esta foto es mina</p>
-      <div class="botones"><button type="button" class="sale">Volver a la selva</button><button type="button" class="otra">Otra foto</button></div>
+      <p><b></b> {t("de esta foto es mina", "of this photo is mine")}</p>
+      <div class="botones"><button type="button" class="sale">{t("Volver a la selva", "Back to the forest")}</button><button type="button" class="otra">{t("Otra foto", "Another photo")}</button></div>
     </div>
-    <small class="cred">Selva: <a href="https://commons.wikimedia.org/wiki/File:Reserva_Biol%C3%B3gica_do_Uatum%C3%A3_de_n%C3%ADvel_Federal_AmazonFACE_Amazon_Forest_Carbon_Emissions_Odjair_Baena_01.jpg" target="_blank" rel="noopener">Odjair Nascimento Baena</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="license noopener">CC BY-SA 4.0</a>, modificada. Minas: Illegal mining dataset (GoldFever), L. C. Gomes Silva, CC BY 4.0</small>
+    <small class="cred">{t("Selva", "Forest")}: <a href="https://commons.wikimedia.org/wiki/File:Reserva_Biol%C3%B3gica_do_Uatum%C3%A3_de_n%C3%ADvel_Federal_AmazonFACE_Amazon_Forest_Carbon_Emissions_Odjair_Baena_01.jpg" target="_blank" rel="noopener">Odjair Nascimento Baena</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="license noopener">CC BY-SA 4.0</a>{t(", modificada. Minas", ", modified. Mines")}: Illegal mining dataset (GoldFever), L. C. Gomes Silva, CC BY 4.0</small>
   </div>
 </section>
 <section class="info">
-  <div class="resumen"><h2>Le enseñé a un computador a encontrar minas ilegales de oro y a medir cuánta selva ocupan.</h2>
-    <Datos datos={{ "Área": "Visión por computador y reconocimiento de patrones", "Mi papel": "Lideré preprocesamiento, segmentación, características y clasificación", Equipo: "Simón Paipa y Braulio Genés", "Hecho con": "Python, PyTorch, OpenCV y scikit-learn", Datos: "2.006 fotos aéreas" }} /></div>
+  <div class="resumen"><h2>{t("Le enseñé a un computador a encontrar minas ilegales de oro y a medir cuánta selva ocupan.", "I taught a computer to find illegal gold mines and measure how much forest they take up.")}</h2>
+    <Datos datos={en ? { Field: "Computer vision and pattern recognition", "My role": "Led preprocessing, segmentation, features and classification", Team: "Simón Paipa and Braulio Genés", "Made with": "Python, PyTorch, OpenCV and scikit-learn", Data: "2,006 aerial photos" } : { "Área": "Visión por computador y reconocimiento de patrones", "Mi papel": "Lideré preprocesamiento, segmentación, características y clasificación", Equipo: "Simón Paipa y Braulio Genés", "Hecho con": "Python, PyTorch, OpenCV y scikit-learn", Datos: "2.006 fotos aéreas" }} /></div>
   <div class="prueba">
-    <div class="marco"><img src={M["1000-umbral"]} alt="Resultado con Umbral de luz" width="1280" height="720" loading="lazy"></div>
-    <div class="metodos" role="group" aria-label="Método"></div>
+    <div class="marco"><img src={M["1000-umbral"]} alt={t("Resultado con Umbral de luz", "Result with Light threshold")} width="1280" height="720" loading="lazy"></div>
+    <div class="metodos" role="group" aria-label={t("Método", "Method")}></div>
     <p aria-live="polite"></p>
   </div>
-  <div class="cap"><h3>La decisión</h3><p>Ningún filtro bastaba solo. Usé las mejores máscaras de color para entrenar una red neuronal, una U-Net, y dejé que ella trazara el contorno.</p></div>
-  <div class="cap"><h3>El resultado</h3><p>Con las máscaras de la red, un clasificador acertó el 97,7 % de las veces en 308 fotos que nunca había visto. Le bastaron 7 de las 169 medidas que probamos.</p></div>
-  <div class="cap error"><div><h3>Dónde se equivoca</h3><p>Esto es un río. La red confundió su playa clara con una mina. En 2027 continúo el proyecto como tesis.</p></div>
-    <div class="rio"><img src={M["80"]} alt="Río de aguas claras visto desde el aire" width="1280" height="720" loading="lazy"><img src={M["80-rayosx"]} alt="El mismo río, marcado por error como mina" width="1280" height="720" loading="lazy"></div></div>
+  <div class="cap"><h3>{t("La decisión", "The decision")}</h3><p>{t("Ningún filtro bastaba solo. Usé las mejores máscaras de color para entrenar una red neuronal, una U-Net, y dejé que ella trazara el contorno.", "No single filter was enough. I used the best color masks to train a neural network, a U-Net, and let it trace the outline.")}</p></div>
+  <div class="cap"><h3>{t("El resultado", "The result")}</h3><p>{t("Con las máscaras de la red, un clasificador acertó el 97,7 % de las veces en 308 fotos que nunca había visto. Le bastaron 7 de las 169 medidas que probamos.", "With the network’s masks, a classifier was right 97.7% of the time on 308 photos it had never seen. It needed only 7 of the 169 measurements we tried.")}</p></div>
+  <div class="cap error"><div><h3>{t("Dónde se equivoca", "Where it gets it wrong")}</h3><p>{t("Esto es un río. La red confundió su playa clara con una mina. En 2027 continúo el proyecto como tesis.", "This is a river. The network mistook its pale bank for a mine. In 2027 I will continue the project as my thesis.")}</p></div>
+    <div class="rio"><img src={M["80"]} alt={t("Río de aguas claras visto desde el aire", "Clear river seen from the air")} width="1280" height="720" loading="lazy"><img src={M["80-rayosx"]} alt={t("El mismo río, marcado por error como mina", "The same river, wrongly marked as a mine")} width="1280" height="720" loading="lazy"></div></div>
 </section>
 <script>import "./escena.js";</script>

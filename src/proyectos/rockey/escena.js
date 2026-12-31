@@ -1,5 +1,5 @@
 // Rockey: la cámara baja del estadio hasta la ranura y termina en el juego
-import { $, quieto, entre, suave, recorrido, bucle } from "../../lib/util.js";
+import { $, quieto, entre, suave, recorrido, bucle, di } from "../../lib/util.js";
 import { M } from "./medios.js";
 const N = 120, sec = $(".bajada"), c = $("canvas", sec), x = c.getContext("2d"), cerca = $(".cerca", sec), h1 = $("h1", sec), f1 = $(".f1", sec), f2 = $(".f2", sec);
 
@@ -45,9 +45,9 @@ const par = $(".partida"), cua = $(".cuadro", par), ve = $("video", cua), bt = $
 const chrome = !!window.chrome && !matchMedia("(pointer:coarse)").matches; bt.hidden = !chrome; av.hidden = chrome;
 let marco = null, visto = false, espera;
 bt.onclick = () => {
-  if (marco) { marco.remove(); marco = null; bt.textContent = "Jugar con la voz"; par.classList.remove("jugando"); tonos(); quieto || ve.play().catch(() => {}); return; }
-  marco = document.createElement("iframe"); marco.src = "/rockey/juego/?directo"; marco.title = "Rockey, el juego"; marco.allow = "microphone; autoplay; fullscreen";
-  marco.onload = () => marco?.focus(); cua.append(marco); ve.pause(); bt.textContent = "Volver al video"; par.classList.add("jugando"); par.scrollIntoView({ behavior: quieto ? "auto" : "smooth" });
+  if (marco) { marco.remove(); marco = null; bt.textContent = di("Jugar con la voz", "Play with your voice"); par.classList.remove("jugando"); tonos(); quieto || ve.play().catch(() => {}); return; }
+  marco = document.createElement("iframe"); marco.src = "/rockey/juego/?directo"; marco.title = di("Rockey, el juego", "Rockey, the game"); marco.allow = "microphone; autoplay; fullscreen";
+  marco.onload = () => marco?.focus(); cua.append(marco); ve.pause(); bt.textContent = di("Volver al video", "Back to the video"); par.classList.add("jugando"); par.scrollIntoView({ behavior: quieto ? "auto" : "smooth" });
 };
 // mientras se ve el video se adelanta la descarga, para que "Jugar" responda rápido
 const adelanta = () => {
