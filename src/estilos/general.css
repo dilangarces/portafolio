@@ -44,7 +44,8 @@ html:not(.js) #carga,.cargado #carga{display:none}
 .pista{position:fixed;inset:0;z-index:1;overflow:auto hidden;scrollbar-width:none;cursor:grab;outline-offset:-6px}
 .pista::-webkit-scrollbar{display:none}.pista.arrastra{cursor:grabbing}.pista.arrastra a{pointer-events:none}
 .mundo{position:relative;height:100%;overflow:hidden}
-.hilo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.hilo,.siguiente svg{-webkit-mask-image:linear-gradient(90deg,#0001,#000 30%,#000 70%,#0001);mask-image:linear-gradient(90deg,#0001,#000 30%,#000 70%,#0001);filter:drop-shadow(0 2px 2px #15181b38)}.hilo path,.siguiente path{fill:none;stroke:#8b9296;stroke-width:1;vector-effect:non-scaling-stroke}
+.hilo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}/* el riel sobresale: un filo de luz arriba y, debajo, una sombra pegada y otra más lejos y difusa; va delante de las sujeciones */
+.hilo,.siguiente svg{-webkit-mask-image:linear-gradient(90deg,#0001,#000 30%,#000 70%,#0001);mask-image:linear-gradient(90deg,#0001,#000 30%,#000 70%,#0001);filter:drop-shadow(0 -.5px 0 #fff9) drop-shadow(0 1.5px 1px #15181b59) drop-shadow(0 6px 5px #15181b4d) drop-shadow(0 14px 10px #15181b33)}.hilo path,.siguiente path{fill:none;stroke:#7d8589;stroke-width:2.5;vector-effect:non-scaling-stroke}
 .pieza{position:absolute;top:0;transform-origin:50% 0;will-change:transform;text-decoration:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;z-index:2}
 .pieza:hover,.pieza:focus-visible{z-index:3}
 .cuerpo{position:absolute;inset:0;display:block;background:#fff;transition:box-shadow .3s;box-shadow:0 1px 2px #0002,0 16px 32px -14px #15181b4d}
@@ -86,7 +87,7 @@ a.fila:hover{color:var(--tinta);padding-left:14px}.fila>img{display:none}
 
 /* siguiente proyecto; --riel es la distancia de la foto al riel, que cambia con el ancho */
 .siguiente{display:block;position:relative;text-decoration:none;padding:0 var(--lado) calc(var(--pie) + 40px);overflow:hidden;margin-top:60px}
-.siguiente svg{position:absolute;left:0;top:0;width:100%;height:90px;overflow:visible}
+.siguiente svg{position:absolute;z-index:1;left:0;top:0;width:100%;height:90px;overflow:visible}
 .cuelga{position:relative;isolation:isolate;display:block;width:min(440px,70vw);margin:52px auto 0;transition:translate .35s cubic-bezier(.2,.8,.3,1)}
 .siguiente .pinza{background:var(--tinta)}
 .cuelga{--riel:24px}.cuelga .pinza{left:20px;top:calc(-1*var(--riel));height:calc(var(--riel) + 5px);transition:height .35s cubic-bezier(.2,.8,.3,1),top .35s cubic-bezier(.2,.8,.3,1)}.cuelga .pinza+.pinza{left:calc(100% - 20px)}
