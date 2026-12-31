@@ -50,9 +50,8 @@ html:not(.js) #carga,.cargado #carga{display:none}
 .cuerpo{position:absolute;inset:0;display:block;background:#fff;transition:box-shadow .3s;box-shadow:0 1px 2px #0002,0 16px 32px -14px #15181b4d}
 .pieza:hover .cuerpo{box-shadow:0 2px 4px #0002,0 34px 54px -20px #15181b73}
 .cuerpo img,.cuerpo video,.cuerpo canvas{width:100%;height:100%;object-fit:cover;pointer-events:none}
-/* sujeción: la mordaza queda en el riel y la tira llega a la esquina de la pieza */
-.pinza{position:absolute;left:50%;top:0;width:2px;height:29px;margin-left:-1px;z-index:4;background:#17191b;transform-origin:50% 0}
-.pinza::before,.pinza::after{content:"";position:absolute;left:50%;translate:-50% 0;width:9px;border-radius:1.5px;background:#17191b}.pinza::before{top:-5px;height:11px}.pinza::after{bottom:-4px;height:9px}
+/* sujeción: una línea fina que nace en el riel y se pierde detrás de la pieza y de su sombra */
+.pinza{position:absolute;left:50%;top:0;width:2px;height:29px;margin-left:-1px;z-index:-1;background:#17191b;transform-origin:50% 0}
 .final{position:absolute;top:31%;width:min(640px,84vw)}
 .final p{font-size:clamp(27px,3.3vw,50px);line-height:1.08;letter-spacing:-.03em;margin-bottom:30px;text-wrap:balance}
 .rotulo{position:fixed;left:var(--lado);bottom:20px;z-index:10;pointer-events:none;transition:opacity .25s}
@@ -85,13 +84,14 @@ a.fila:hover{color:var(--tinta);padding-left:14px}.fila>img{display:none}
 .cap{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(20px,5vw,90px);padding:34px 0 clamp(44px,7vh,80px);border-top:1px solid var(--linea)}
 .cap h3{font-size:clamp(24px,2.2vw,34px)}.cap p{font-size:clamp(18px,1.45vw,22px);line-height:1.45;max-width:36em}.cap p+p{margin-top:1em}
 
-/* siguiente proyecto */
+/* siguiente proyecto; --riel es la distancia de la foto al riel, que cambia con el ancho */
 .siguiente{display:block;position:relative;text-decoration:none;padding:0 var(--lado) calc(var(--pie) + 40px);overflow:hidden;margin-top:60px}
 .siguiente svg{position:absolute;left:0;top:0;width:100%;height:90px;overflow:visible}
-.cuelga{position:relative;display:block;width:min(440px,70vw);margin:52px auto 0;transition:translate .35s cubic-bezier(.2,.8,.3,1)}
-.siguiente .pinza,.siguiente .pinza::before,.siguiente .pinza::after{background:var(--tinta)}
-.cuelga .pinza{left:20px;top:-25px;height:30px;transition:height .35s cubic-bezier(.2,.8,.3,1),top .35s cubic-bezier(.2,.8,.3,1)}.cuelga .pinza+.pinza{left:calc(100% - 20px)}
-.siguiente:hover .cuelga{translate:0 14px}.siguiente:hover .pinza{top:-39px;height:44px}.cuelga img{width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 26px 46px -18px #000a}
+.cuelga{position:relative;isolation:isolate;display:block;width:min(440px,70vw);margin:52px auto 0;transition:translate .35s cubic-bezier(.2,.8,.3,1)}
+.siguiente .pinza{background:var(--tinta)}
+.cuelga{--riel:24px}.cuelga .pinza{left:20px;top:calc(-1*var(--riel));height:calc(var(--riel) + 5px);transition:height .35s cubic-bezier(.2,.8,.3,1),top .35s cubic-bezier(.2,.8,.3,1)}.cuelga .pinza+.pinza{left:calc(100% - 20px)}
+.siguiente:hover .cuelga{translate:0 14px}.siguiente:hover .pinza{top:calc(-14px - var(--riel));height:calc(var(--riel) + 19px)}.cuelga img{width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 26px 46px -18px #000a}
+@media(max-width:820px){.cuelga{--riel:29px}}
 .nombre{display:flex;justify-content:center;align-items:baseline;gap:16px;margin-top:26px}.nombre small{font-size:16px;color:var(--suave)}.nombre strong{font-weight:500;font-size:clamp(34px,5vw,72px);letter-spacing:-.04em;line-height:1}
 
 /* sobre mí, contacto */

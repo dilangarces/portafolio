@@ -5,7 +5,7 @@ const PIEZAS = Object.fromEntries(Object.entries(import.meta.glob("../proyectos/
 const raizDoc = document.documentElement;
 const guarda = (k, v) => { try { return v === undefined ? sessionStorage[k] : (sessionStorage[k] = v); } catch {} };
 
-let lista = false;
+let lista = false, mece = () => {}; // mece: el balanceo de entrada, que se repite al irse la pantalla de carga
 function ponModo(m) {
   raizDoc.dataset.modo = m;
   $$(".cambio button").forEach(b => b.setAttribute("aria-pressed", b.dataset.modo == m));
@@ -52,7 +52,8 @@ function montaGaleria() {
   mide();
   const guardado = +(guarda("x") || 0); pista.scrollLeft = guardado; x = antes = guardado;
   // al entrar, las piezas se balancean un poco
-  if (!quieto) piezas.forEach(o => { o.va = 1.6; });
+  mece = () => { if (!quieto) piezas.forEach(o => { o.va = 1.6; }); };
+  mece();
 
   // La rueda vertical también recorre la galería
   const rueda = e => {
@@ -119,15 +120,19 @@ function montaGaleria() {
 
 ponModo(raizDoc.dataset.modo);
 
-/* Carga: el porcentaje es real, cuenta las imágenes de la portada. Solo sale en la primera visita. */
-const c = $("#carga");
+/* Carga: el porcentaje es real, cuenta las imágenes de la portada, pero nunca va más rápido que MINIMO
+   para que se alcance a ver. Con la salida (.65 s) suma menos de 2 s. Solo sale en la primera visita. */
+const MINIMO = 1200, c = $("#carga");
 if (raizDoc.classList.contains("cargado")) c.remove();
 else (async () => {
-  const n = $("b", c), fotos = [...new Set($$(".fila").map(a => a.dataset.foto).filter(Boolean))]; let hechos = 0, visto = 0;
+  const n = $("b", c), fotos = [...new Set($$(".fila").map(a => a.dataset.foto).filter(Boolean))], inicio = performance.now(); let hechos = 0, visto = 0;
   fotos.forEach(s => cargaImagen(s).catch(() => {}).then(() => hechos++));
-  if (!quieto) await new Promise(fin => (function sube() {
-    visto = Math.min(visto + (hechos / fotos.length * 100 - visto) * .09 + .2, hechos / fotos.length * 100);
-    n.textContent = Math.round(visto); visto > 99.4 || performance.now() > 9000 ? fin() : requestAnimationFrame(sube);
+  await new Promise(fin => (function sube() {
+    // el mínimo cuenta desde que la pantalla se pintó, no desde que terminó la descarga
+    const lleva = performance.now() - (performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? inicio);
+    const real = hechos / fotos.length * 100; visto = Math.min(visto + (real - visto) * .09 + .2, real);
+    n.textContent = Math.round(Math.min(visto, lleva / (MINIMO - 200) * 100)); // llega a 100 un momento antes de salir
+    lleva >= MINIMO && (visto > 99.4 || performance.now() > 9000) ? fin() : requestAnimationFrame(sube);
   })());
-  guarda("cargado", 1); c.classList.add("fuera"); setTimeout(() => c.remove(), quieto ? 0 : 700);
+  guarda("cargado", 1); mece(); c.classList.add("fuera"); setTimeout(() => c.remove(), quieto ? 0 : 700);
 })();
