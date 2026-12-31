@@ -1,7 +1,8 @@
 ---
 import "./estilo.css";
 import Datos from "../../partes/Datos.astro";
-import { MUS, conSonido } from "./musicos.js";
+import Jugar from "./Jugar.astro";
+import { MUS } from "./musicos.js";
 import { M } from "./medios.js";
 ---
 <section class="sala portada">
@@ -10,19 +11,20 @@ import { M } from "./medios.js";
     <div class="todos"><video src={M["banda-dirigida.mp4"]} poster={M["banda-dirigida.webp"]} muted loop playsinline preload="auto" aria-label="Toda la banda tocando, vista desde el lugar del director"></video></div>
     <h1>Orquesta</h1>
     <p class="lema">Eres el director. Tú decides qué instrumentos suenan.</p>
-    <div class="cancion" data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/80147796&amp;color=%23c0392b&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false&amp;auto_play=true"><div class="programa"><button type="button">Oír la canción</button></div></div>
-    <div class="diriges"><p>Ahora tocan todos.</p></div>
-    {conSonido && <button type="button" class="sonido" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Activar sonido</span></button>}
+    <p class="turno" aria-hidden="true"><span class="con-teclado">Ahora dirige tú.</span><span class="sin-teclado">Ahora tocan todos.</span></p>
+    <div class="accion"><Jugar /></div>
+    <button type="button" class="sonido" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Activar sonido</span></button>
   </div>
 </section>
-<section class="funcion">
-  <div class="telon"><video src={M["partida.mp4"]} poster={M["partida.webp"]} width="1200" height="630" playsinline preload="none" aria-label="Video de una partida: el director sube al podio y dirige a la banda"></video><button type="button" class="ver"><span class="boton">Ver el video</span></button></div>
+<section class="funcion" id="partida">
+  <div class="telon"><video src={M["partida.mp4"]} poster={M["partida.webp"]} width="1280" height="720" playsinline preload="none" aria-label="Video de una partida: el director sube al podio y activa los cinco instrumentos"></video><button type="button" class="ver"><span class="boton">Ver una partida</span></button></div>
+  <div class="otra"><Jugar /></div>
 </section>
 <section class="info">
-  <div class="resumen"><h2>Separamos una canción en cuatro instrumentos para que cualquiera pueda dirigirla.</h2>
+  <div class="resumen"><h2>Una canción repartida en cinco instrumentos para que cualquiera pueda dirigirla.</h2>
     <Datos datos={{ "Mi papel": "Coordinación, escenario e interacciones", Equipo: "Linda Quintana, Veronica Cerquera y Juan Moreno", "Hecho con": "Unity y Maya", Clase: "Animación 3D y dinámicas" }} /></div>
-  <div class="cap"><h3>La idea</h3><p>Batería, piano, saxofón y voz tienen cada uno su propio músico. Todos se mueven cuando tocan.</p></div>
+  <div class="cap"><h3>La idea</h3><p>Batería, bajo, piano, voz y saxofón tienen cada uno su propio músico. Todos se mueven cuando tocan.</p></div>
   <div class="cap"><h3>Mi parte</h3><p>Coordiné al equipo, modelé el escenario y construí la experiencia y todas las interacciones. Mis compañeros animaron a los personajes.</p></div>
-  <div class="cap"><h3>La canción</h3><p>«Colombia Tierra Querida», de Lucho Bermúdez, en la versión de <a href="https://soundcloud.com/ambar-soluciones-musicale/05-05-05-pista-5" target="_blank" rel="noopener">Ambar Soluciones Musicales</a>.</p></div>
+  <div class="cap"><h3>La canción</h3><p>Orquesta nació con «Colombia Tierra Querida», de Lucho Bermúdez. Como esa canción tiene derechos de autor, para publicar el juego produje «Pueblo Feliz», una canción propia hecha con Google Flow Music. Con ella llegó un músico más: el bajista.</p></div>
 </section>
 <script>import "./escena.js";</script>
