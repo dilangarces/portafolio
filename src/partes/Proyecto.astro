@@ -9,7 +9,7 @@ const { t, ruta, proyectos } = idioma(Astro), i = proyectos.findIndex(x => x.id 
     <slot />
     <a class="siguiente" href={ruta(`/${s.id}/`)}>
       <svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q600 50 1200 10"/></svg>
-      <span class="cuelga"><i class="pinza"></i><i class="pinza"></i><img src={s.miniatura} alt="" width="480" height="300" loading="lazy"></span>
+      <span class="cuelga"><i class="soporte"><b></b></i><img src={s.miniatura} alt="" width="480" height="300" loading="lazy"></span>
       <span class="nombre"><small>{t("Siguiente proyecto", "Next project")}</small><strong>{s.nombre}</strong></span>
     </a>
   </article>

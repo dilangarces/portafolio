@@ -1,5 +1,5 @@
 ---
-// Portada: los proyectos cuelgan de un riel por sus dos esquinas. También hay vista de lista.
+// Portada: los proyectos van montados en un riel, cada uno en su brazo. También hay vista de lista.
 // Las dos vistas están en la página; data-modo en <html> decide cuál se ve.
 import { idioma } from "../idioma.js";
 import { FRASE } from "../textos.js";
@@ -11,7 +11,7 @@ const { t, ruta, proyectos: PROYECTOS } = idioma(Astro);
   <div class="pista" tabindex="0" role="region" aria-label={t("Proyectos. Usa las flechas para recorrerlos.", "Projects. Use the arrow keys to browse them.")}>
     <div class="mundo">
       {PROYECTOS.map(({ id, nombre, tipo, pieza: q }, i) => <a class="pieza" href={ruta(`/${id}/`)} data-i={i} data-id={id} data-ancho={q.ancho} data-alto={q.alto} data-tipo={tipo} data-nombre={nombre} draggable="false" aria-label={`${nombre}: ${tipo}`}>
-        <i class="pinza"></i><i class="pinza"></i>
+        <i class="soporte"><b></b></i>
         <span class="cuerpo">{q.lienzo ? <canvas width={q.ancho * 2} height={q.alto * 2} /> : q.video ? <video src={q.video} poster={q.imagen} muted loop playsinline preload="none" /> : <img src={q.imagen} alt="">}</span></a>)}
       <div class="final"><p>{t(...FRASE)}</p><a class="boton" href={ruta("/contacto/")}>{t("Contáctame", "Contact me")}</a></div>
     </div>

@@ -44,15 +44,16 @@ html:not(.js) #carga,.cargado #carga{display:none}
 .pista{position:fixed;inset:0;z-index:1;overflow:auto hidden;scrollbar-width:none;cursor:grab;outline-offset:-6px}
 .pista::-webkit-scrollbar{display:none}.pista.arrastra{cursor:grabbing}.pista.arrastra a{pointer-events:none}
 .mundo{position:relative;height:100%;overflow:hidden}
-.hilo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}/* el riel sobresale: un filo de luz arriba y, debajo, una sombra pegada y otra más lejos y difusa; va delante de las sujeciones */
+.hilo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}/* el riel sobresale: un filo de luz arriba y, debajo, una sombra pegada y otra más lejos y difusa */
 .hilo,.siguiente svg{-webkit-mask-image:linear-gradient(90deg,#0001,#000 30%,#000 70%,#0001);mask-image:linear-gradient(90deg,#0001,#000 30%,#000 70%,#0001);filter:drop-shadow(0 -.5px 0 #fff9) drop-shadow(0 1.5px 1px #15181b59) drop-shadow(0 6px 5px #15181b4d) drop-shadow(0 14px 10px #15181b33)}.hilo path,.siguiente path{fill:none;stroke:#7d8589;stroke-width:2.5;vector-effect:non-scaling-stroke}
 .pieza{position:absolute;top:0;transform-origin:50% 0;will-change:transform;text-decoration:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;z-index:2}
 .pieza:hover,.pieza:focus-visible{z-index:3}
-.cuerpo{position:absolute;inset:0;display:block;background:#fff;transition:box-shadow .3s;box-shadow:0 1px 2px #0002,0 16px 32px -14px #15181b4d}
+.cuerpo{position:absolute;inset:0;display:block;background:#0d0f10;transition:box-shadow .3s;box-shadow:0 1px 2px #0002,0 16px 32px -14px #15181b4d}
 .pieza:hover .cuerpo{box-shadow:0 2px 4px #0002,0 34px 54px -20px #15181b73}
 .cuerpo img,.cuerpo video,.cuerpo canvas{width:100%;height:100%;object-fit:cover;pointer-events:none}
-/* sujeción: una línea fina que nace en el riel y se pierde detrás de la pieza y de su sombra */
-.pinza{position:absolute;left:50%;top:0;width:2px;height:29px;margin-left:-1px;z-index:-1;background:#17191b;transform-origin:50% 0}
+/* soporte: un brazo de aluminio que sale de detrás de la pieza y un carro que abraza el riel. --s es la escala */
+.soporte{--s:1;position:absolute;left:50%;top:0;z-index:-1;width:calc(96px*var(--s));height:80px;margin-left:calc(-48px*var(--s));background:linear-gradient(#15181b40 10px,#0000 26px),linear-gradient(90deg,#868d91,#eceff0 1.5%,#abb2b6 4%,#bcc3c6 50%,#a2a9ad 96%,#dfe3e4 98.5%,#7a8185);box-shadow:0 10px 20px -4px #15181b66}
+.soporte b{position:absolute;left:calc(-9px*var(--s));right:calc(-9px*var(--s));top:calc(-10px*var(--s));height:calc(20px*var(--s));border-radius:calc(5px*var(--s));background:linear-gradient(#f4f6f7,#cdd3d6 12%,#b3babe 60%,#889094 92%,#6f777b);box-shadow:0 0 0 .5px #15181b40,0 3px 5px #15181b4d,0 9px 14px -3px #15181b4d}
 .final{position:absolute;top:31%;width:min(640px,84vw)}
 .final p{font-size:clamp(27px,3.3vw,50px);line-height:1.08;letter-spacing:-.03em;margin-bottom:30px;text-wrap:balance}
 .rotulo{position:fixed;left:var(--lado);bottom:20px;z-index:10;pointer-events:none;transition:opacity .25s}
@@ -87,11 +88,10 @@ a.fila:hover{color:var(--tinta);padding-left:14px}.fila>img{display:none}
 
 /* siguiente proyecto; --riel es la distancia de la foto al riel, que cambia con el ancho */
 .siguiente{display:block;position:relative;text-decoration:none;padding:0 var(--lado) calc(var(--pie) + 40px);overflow:hidden;margin-top:60px}
-.siguiente svg{position:absolute;z-index:1;left:0;top:0;width:100%;height:90px;overflow:visible}
+.siguiente svg{position:absolute;left:0;top:0;width:100%;height:90px;overflow:visible}
 .cuelga{position:relative;isolation:isolate;display:block;width:min(440px,70vw);margin:59px auto 0;transition:translate .35s cubic-bezier(.2,.8,.3,1)}
-.siguiente .pinza{background:var(--tinta)}
-.cuelga{--riel:31px}.cuelga .pinza{left:20px;top:calc(-1*var(--riel));height:calc(var(--riel) + 5px);transition:height .35s cubic-bezier(.2,.8,.3,1),top .35s cubic-bezier(.2,.8,.3,1)}.cuelga .pinza+.pinza{left:calc(100% - 20px)}
-.siguiente:hover .cuelga{translate:0 14px}.siguiente:hover .pinza{top:calc(-14px - var(--riel));height:calc(var(--riel) + 19px)}.cuelga img{width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 26px 46px -18px #000a}
+.cuelga{--riel:30px}.cuelga .soporte{--s:.8;top:calc(-1*var(--riel));height:calc(var(--riel) + 20px);transition:height .45s cubic-bezier(.2,.8,.3,1),top .45s cubic-bezier(.2,.8,.3,1)}
+.siguiente:hover .cuelga{translate:0 14px}.siguiente:hover .soporte{top:calc(-14px - var(--riel));height:calc(var(--riel) + 34px)}.cuelga img{width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 26px 46px -18px #000a}
 @media(max-width:820px){.cuelga{--riel:38px;margin-top:61px}}
 .nombre{display:flex;justify-content:center;align-items:baseline;gap:16px;margin-top:26px}.nombre small{font-size:16px;color:var(--suave)}.nombre strong{font-weight:500;font-size:clamp(34px,5vw,72px);letter-spacing:-.04em;line-height:1}
 
