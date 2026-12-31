@@ -88,11 +88,11 @@ a.fila:hover{color:var(--tinta);padding-left:14px}.fila>img{display:none}
 /* siguiente proyecto; --riel es la distancia de la foto al riel, que cambia con el ancho */
 .siguiente{display:block;position:relative;text-decoration:none;padding:0 var(--lado) calc(var(--pie) + 40px);overflow:hidden;margin-top:60px}
 .siguiente svg{position:absolute;z-index:1;left:0;top:0;width:100%;height:90px;overflow:visible}
-.cuelga{position:relative;isolation:isolate;display:block;width:min(440px,70vw);margin:52px auto 0;transition:translate .35s cubic-bezier(.2,.8,.3,1)}
+.cuelga{position:relative;isolation:isolate;display:block;width:min(440px,70vw);margin:59px auto 0;transition:translate .35s cubic-bezier(.2,.8,.3,1)}
 .siguiente .pinza{background:var(--tinta)}
-.cuelga{--riel:24px}.cuelga .pinza{left:20px;top:calc(-1*var(--riel));height:calc(var(--riel) + 5px);transition:height .35s cubic-bezier(.2,.8,.3,1),top .35s cubic-bezier(.2,.8,.3,1)}.cuelga .pinza+.pinza{left:calc(100% - 20px)}
+.cuelga{--riel:31px}.cuelga .pinza{left:20px;top:calc(-1*var(--riel));height:calc(var(--riel) + 5px);transition:height .35s cubic-bezier(.2,.8,.3,1),top .35s cubic-bezier(.2,.8,.3,1)}.cuelga .pinza+.pinza{left:calc(100% - 20px)}
 .siguiente:hover .cuelga{translate:0 14px}.siguiente:hover .pinza{top:calc(-14px - var(--riel));height:calc(var(--riel) + 19px)}.cuelga img{width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 26px 46px -18px #000a}
-@media(max-width:820px){.cuelga{--riel:29px}}
+@media(max-width:820px){.cuelga{--riel:38px;margin-top:61px}}
 .nombre{display:flex;justify-content:center;align-items:baseline;gap:16px;margin-top:26px}.nombre small{font-size:16px;color:var(--suave)}.nombre strong{font-weight:500;font-size:clamp(34px,5vw,72px);letter-spacing:-.04em;line-height:1}
 
 /* sobre mí, contacto */

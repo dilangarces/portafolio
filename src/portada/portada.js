@@ -30,27 +30,42 @@ function montaGaleria() {
   const pista = $(".pista", raiz), mundo = $(".mundo", raiz), trazo = $(".hilo path", raiz);
   const rot = $(".rotulo", raiz), piezas = $$(".pieza", raiz).map(el => ({ el, ancho: +el.dataset.ancho, alto: +el.dataset.alto, video: $("video", el), cuerpo: $(".cuerpo", el), pinzas: $$(".pinza", el), ang: 0, va: 0, z: 0 }));
   const final = $(".final", raiz);
-  let W, H, alto, comba, tira, borde, foco = -1, sobre = -1, x = 0, antes = 0, vel = 0, meta = null, t0 = performance.now();
+  // El carrusel es un ciclo: nada se duplica. Cada elemento se coloca en la vuelta más cercana a lo que se ve,
+  // y el recorrido tiene VUELTAS de sobra a cada lado; en reposo se vuelve a la del medio sin que se note.
+  const VUELTAS = 21, fin = { el: final }, todos = [...piezas, fin];
+  let P = 0, H, alto, comba, tira, borde, quietud = 0, dedos = 0, foco = -1, sobre = -1, x = 0, antes = 0, vel = 0, meta = null, t0 = performance.now();
 
   function mide() {
     H = pista.clientHeight;
     const u = Math.min(H / 760, 1.3) * (innerWidth < 720 ? .72 : 1);
-    alto = H * (innerWidth < 820 ? .18 : .115); comba = Math.min(H * .075, innerWidth * .05); tira = 24 * u; borde = 20 * u; // largo de cada tira y su distancia a la esquina
+    alto = H * (innerWidth < 820 ? .18 : .115); comba = Math.min(H * .075, innerWidth * .05); tira = 31.2 * u; borde = 20 * u; // largo de cada tira y su distancia a la esquina
     trazo.setAttribute("d", `M0 ${alto}Q${innerWidth / 2} ${alto + comba * 2} ${innerWidth} ${alto}`);
     let cx = innerWidth * (innerWidth < 720 ? .1 : .12);
     for (const o of piezas) {
       const k = Math.min(u, innerWidth * .8 / o.ancho); // en celular cabe entera, con sus dos sujeciones
-      o.w = o.ancho * k; o.h = o.alto * k; o.x = cx + o.w / 2;
-      o.el.style.width = o.w + "px"; o.el.style.height = o.h + "px"; o.el.style.left = cx + "px";
+      o.w = o.ancho * k; o.h = o.alto * k; o.base = cx + o.w / 2;
+      o.el.style.width = o.w + "px"; o.el.style.height = o.h + "px";
       o.el.style.fontSize = 16 * u + "px"; o.pinzas[0].style.left = borde + "px"; o.pinzas[1].style.left = o.w - borde + "px";
       cx += o.w + 90 * u;
     }
-    final.style.left = cx + 40 + "px";
-    W = cx + final.offsetWidth + innerWidth * .18;
-    mundo.style.width = W + "px";
+    fin.w = final.offsetWidth; fin.base = cx + 40 + fin.w / 2;
+    // una vuelta: hasta el mensaje final más el mismo aire; nunca tan corta que algo deba verse dos veces a la vez
+    const primero = piezas[0].base - piezas[0].w / 2, ancho = Math.max(...todos.map(o => o.w));
+    P = Math.round(Math.max(cx + 40 + fin.w + Math.max(0, 40 + 90 * u - primero), innerWidth + ancho + 120));
+    mundo.style.width = P * VUELTAS + "px";
+    todos.forEach(o => { o.k = null; });
   }
+  const medio = () => P * (VUELTAS >> 1), resto = v => ((v % P) + P) % P;
+  const coloca = () => todos.forEach(o => {
+    const k = Math.round((x + innerWidth / 2 - o.base) / P); if (k === o.k) return;
+    o.k = k; o.x = o.base + k * P; o.el.style.left = o.x - o.w / 2 + "px";
+  });
+  // salta a la misma posición en otra vuelta, con todo lo que esté en curso
+  const mueveVuelta = d => { pista.scrollLeft += d; antes += d; if (meta != null) meta += d; if (agarre) agarre.s += d; };
+  let agarre = null, movio = 0;
   mide();
-  const guardado = +(guarda("x") || 0); pista.scrollLeft = guardado; x = antes = guardado;
+  pista.scrollLeft = medio() + resto(+(guarda("x") || 0)); x = antes = pista.scrollLeft; coloca();
+  const redimensiona = () => { const parte = resto(x) / P; mide(); meta = null; pista.scrollLeft = medio() + parte * P; x = antes = pista.scrollLeft; coloca(); };
   // al entrar, las piezas se balancean un poco
   mece = () => { if (!quieto) piezas.forEach(o => { o.va = 1.6; }); };
   mece();
@@ -59,22 +74,25 @@ function montaGaleria() {
   const rueda = e => {
     if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { meta = null; return; }
     e.preventDefault();
-    meta = entre((meta ?? pista.scrollLeft) + e.deltaY * (e.deltaMode ? 30 : 1.5), 0, W - innerWidth);
+    meta = (meta ?? pista.scrollLeft) + e.deltaY * (e.deltaMode ? 30 : 1.5);
   };
   pista.addEventListener("wheel", rueda, { passive: false });
   // Arrastrar con el mouse
-  let agarre = null, movio = 0;
   pista.addEventListener("pointerdown", e => { movio = 0; if (e.pointerType != "mouse" || e.button) return; agarre = { x: e.clientX, s: pista.scrollLeft }; meta = null; });
   const mueve = e => { if (!agarre) return; movio = Math.max(movio, Math.abs(e.clientX - agarre.x)); if (movio > 5) { pista.scrollLeft = agarre.s - (e.clientX - agarre.x) * 1.2; pista.classList.add("arrastra"); } };
-  const suelta = () => { if (agarre && movio > 5) meta = entre(pista.scrollLeft + vel * 14, 0, W - innerWidth); agarre = null; pista.classList.remove("arrastra"); };
-  addEventListener("pointermove", mueve); addEventListener("pointerup", suelta); addEventListener("resize", mide);
+  const suelta = () => { if (agarre && movio > 5) meta = pista.scrollLeft + vel * 14; agarre = null; pista.classList.remove("arrastra"); };
+  addEventListener("pointermove", mueve); addEventListener("pointerup", suelta); addEventListener("resize", redimensiona);
+  for (const t of ["touchstart", "touchend", "touchcancel"]) pista.addEventListener(t, e => { dedos = e.touches.length; if (dedos) meta = null; }, { passive: true });
   pista.addEventListener("click", e => { if (movio > 5) { e.preventDefault(); e.stopPropagation(); } }, true);
   pista.addEventListener("dragstart", e => e.preventDefault());
-  const centra = i => { const o = piezas[i]; if (o) meta = entre(o.x - innerWidth / 2, 0, W - innerWidth); };
+  const centra = i => { meta = piezas[i].x - innerWidth / 2; };
   pista.addEventListener("keydown", e => {
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
-    e.preventDefault(); const n = foco + d;
-    if (n >= piezas.length) meta = W - innerWidth; else centra(Math.max(0, n));
+    e.preventDefault();
+    // el vecino en ese sentido, aunque haya que dar la vuelta
+    const c = (meta ?? pista.scrollLeft) + innerWidth / 2, lejos = o => { const r = resto(o.base - c); return Math.min(r, P - r); };
+    const i = todos.reduce((m, o, j) => lejos(o) < lejos(todos[m]) ? j : m, 0), n = todos[(i + d + todos.length) % todos.length];
+    meta = c + (d > 0 ? resto(n.base - c) : -resto(c - n.base)) - innerWidth / 2;
   });
   piezas.forEach((o, i) => {
     o.el.addEventListener("pointerenter", e => { if (e.pointerType == "mouse") { sobre = i; quieto || o.video?.play().catch(() => {}); } });
@@ -87,7 +105,10 @@ function montaGaleria() {
   bucle(pista, t => {
     const dt = Math.min(.033, (t * 1000 - t0) / 1000); t0 = t * 1000;
     if (meta != null) { const d = meta - pista.scrollLeft; if (Math.abs(d) < 1) meta = null; else pista.scrollLeft += quieto ? d : Math.abs(d * .12) < 1 ? Math.sign(d) : d * .12; }
-    x = pista.scrollLeft; const v = x - antes; antes = x; const ac = v - vel; vel += (v - vel) * .35;
+    quietud = meta == null && !agarre && !dedos && pista.scrollLeft == antes ? quietud + 1 : 0;
+    const vuelta = Math.floor(pista.scrollLeft / P), sobra = (VUELTAS >> 1) - vuelta;
+    if (sobra && (quietud > 20 || vuelta < 1 || vuelta > VUELTAS - 3)) mueveVuelta(sobra * P);
+    x = pista.scrollLeft; coloca(); const v = x - antes; antes = x; const ac = v - vel; vel += (v - vel) * .35;
     // las dos tiras se mecen a la vez: la pieza se desplaza, pero no gira sobre un punto
     const centro = x + innerWidth / 2; let cerca = 0, dm = 1e9;
     piezas.forEach((o, i) => {
@@ -103,7 +124,7 @@ function montaGaleria() {
       $("strong", rot).textContent = p.nombre; $("span", rot).textContent = `${foco + 1} de ${piezas.length}. ${p.tipo}`;
       if (!quieto) rot.animate([{ opacity: 0, translate: "0 14px" }, { opacity: 1, translate: "0 0" }], { duration: 260, easing: "ease-out" });
     }
-    const enFinal = centro > final.offsetLeft - 40; rot.classList.toggle("no", enFinal);
+    const enFinal = Math.abs(centro - fin.x) < fin.w / 2 + 40; rot.classList.toggle("no", enFinal);
     piezas.forEach((o, i) => {
       o.z += ((sobre == i ? 1 : 0) - o.z) * (quieto ? 1 : .13);
       // cada sujeción va en su punto del riel; la inclinación sale de la curva
@@ -115,7 +136,7 @@ function montaGaleria() {
       if (o.pinta && Math.abs(o.x - centro) < innerWidth) o.pinta();
     });
   });
-  addEventListener("pagehide", () => guarda("x", x));
+  addEventListener("pagehide", () => guarda("x", resto(x)));
 }
 
 ponModo(raizDoc.dataset.modo);
