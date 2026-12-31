@@ -5,5 +5,5 @@ export default {
   papel: "Diseñé el tablero y toda la parte visual",
   resumen: "Un show que cambia de color y de forma con la emoción de la canción mientras suena.",
   miniatura: pieza,
-  pieza: { ancho: 420, alto: 420, lienzo: true } // lo dibuja pieza.js
+  pieza: { ancho: 660, alto: 420, lienzo: true } // lo dibuja pieza.js
 };

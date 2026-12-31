@@ -7,5 +7,5 @@ export default {
   papel: "Coordiné el trabajo, el escenario y las interacciones",
   resumen: "Un juego donde diriges una banda y decides qué instrumentos suenan mientras avanza la canción.",
   miniatura: completa,
-  pieza: { ancho: 700, alto: 420, video: banda, imagen: poster }
+  pieza: { ancho: 660, alto: 420, video: banda, imagen: poster }
 };
