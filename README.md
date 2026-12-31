@@ -110,7 +110,7 @@ Son mediciones locales en Chrome con la conexión simulada, a 1440 × 860. En l�
 | Revisión en Chrome, en tamaño de computador y de celular | Listo |
 | Rockey con la voz | Funciona en Chrome de computador. En los demás se ve el video |
 | Foto definitiva de Sobre mí | Pendiente |
-| Juego de Orquesta | La canción suena con el reproductor de SoundCloud de sus intérpretes, en la parte superior de la página; el enlace al juego está oculto y las pistas por instrumento van en silencio hasta tener el permiso |
+| Juego de Orquesta | Se juega en computador con «Pueblo Feliz», una canción propia, y cinco instrumentos. La página también suena |
 | Celular real, Safari y Firefox | Falta probar |
 | Publicación en dilangarces.com | Listo |
 
@@ -141,9 +141,9 @@ Cada proyecto tiene su carpeta en `src/proyectos/`, con su página, su estilo, s
 </details>
 
 <details>
-<summary>Activar el sonido de Orquesta</summary>
+<summary>Cambiar la música de Orquesta</summary>
 
-Las pistas están fuera de git, en `src/proyectos/orquesta/sonido-pendiente/`. Cuando esté el permiso de la canción, cambia el nombre de esa carpeta a `sonido` y el botón aparece solo.
+La página usa ocho compases por instrumento, en `src/proyectos/orquesta/sonido/`. Cada archivo dura lo mismo y lleva 0,1 s de margen al inicio y al final para que el bucle no se corte. El juego trae sus propias pistas dentro de `public/orquesta/juego/Build/`.
 
 </details>
 
@@ -173,4 +173,4 @@ Para usarlo en otro sitio: copiar `publicar/` y `.github/workflows/publicar.yml`
 - **Selva de Garimpo:** [foto de Odjair Nascimento Baena](https://commons.wikimedia.org/wiki/File:Reserva_Biol%C3%B3gica_do_Uatum%C3%A3_de_n%C3%ADvel_Federal_AmazonFACE_Amazon_Forest_Carbon_Emissions_Odjair_Baena_01.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Se quitó una torre, se repitieron partes y se oscureció el color. Las imágenes `selva-*` conservan esa licencia. Es ambientación, no un resultado del modelo.
 - **Feelsong:** Edward trabajó el modelo.
 - **Rockey:** con Simón Paipa y David Alvarado. [Código del juego](https://github.com/dilangarces/rockey).
-- **Orquesta:** con Linda Quintana, Veronica Cerquera y Juan Moreno.
+- **Orquesta:** con Linda Quintana, Veronica Cerquera y Juan Moreno. Música: «Pueblo Feliz», producida por Dilan Garces con Google Flow Music.
