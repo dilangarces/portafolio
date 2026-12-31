@@ -10,14 +10,13 @@ import { M } from "./medios.js";
     <div class="todos"><video src={M["banda-dirigida.mp4"]} poster={M["banda-dirigida.webp"]} muted loop playsinline preload="auto" aria-label="Toda la banda tocando, vista desde el lugar del director"></video></div>
     <h1>Orquesta</h1>
     <p class="lema">Eres el director. Tú decides qué instrumentos suenan.</p>
-    <div class="cancion" data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/80147796&amp;color=%23c0392b&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false&amp;auto_play=true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q600 28 1200 4"/></svg><div class="programa"><i class="pinza"></i><i class="pinza"></i><button type="button">Oír la canción</button></div></div>
+    <div class="cancion" data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/80147796&amp;color=%23c0392b&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false&amp;auto_play=true"><div class="programa"><button type="button">Oír la canción</button></div></div>
     <div class="diriges"><p>Ahora tocan todos.</p></div>
     {conSonido && <button type="button" class="sonido" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Activar sonido</span></button>}
   </div>
 </section>
 <section class="funcion">
-  <svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q600 28 1200 4"/></svg>
-  <div class="telon"><i class="pinza"></i><i class="pinza"></i><video src={M["partida.mp4"]} poster={M["partida.webp"]} width="1200" height="630" playsinline preload="none" aria-label="Video de una partida: el director sube al podio y dirige a la banda"></video><button type="button" class="ver"><span class="boton">Ver el video</span></button></div>
+  <div class="telon"><video src={M["partida.mp4"]} poster={M["partida.webp"]} width="1200" height="630" playsinline preload="none" aria-label="Video de una partida: el director sube al podio y dirige a la banda"></video><button type="button" class="ver"><span class="boton">Ver el video</span></button></div>
 </section>
 <section class="info">
   <div class="resumen"><h2>Separamos una canción en cuatro instrumentos para que cualquiera pueda dirigirla.</h2>
