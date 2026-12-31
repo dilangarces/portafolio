@@ -5,7 +5,6 @@ dist/
 .env*
 vista-*.jpg
 
-# Canción de la Orquesta: no entra hasta tener el permiso
+# Pistas de la canción anterior de la Orquesta: tienen derechos de autor y no entran
 src/proyectos/orquesta/sonido-pendiente/
-src/proyectos/orquesta/sonido/
 cambios-para-subir/
