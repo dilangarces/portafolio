@@ -27,9 +27,18 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <button type="button" id="pantalla" hidden>Pantalla completa</button>
 <script src="Build/Web.loader.js"></script>
 <script>
-// mismo idioma que el resto del sitio: el elegido o el del navegador
+// mismo idioma que el resto del sitio: la función es la de src/partes/Base.astro
+function idiomaDelVisitante() {
+  let elegido; try { elegido = localStorage.idioma; } catch {}
+  elegido ||= document.cookie.match(/(?:^|; )idioma=(es|en)/)?.[1];
+  if (elegido) return elegido;
+  const lista = (navigator.languages?.length ? navigator.languages : [navigator.language || ""]).map(l => l.slice(0, 2).toLowerCase());
+  if (lista.includes("es")) return "es";
+  const zona = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  return lista.every(l => l == "en" || !l) && /^(America\/(Argentina\/.+|Asuncion|Bahia_Banderas|Bogota|Buenos_Aires|Cancun|Caracas|Catamarca|Chihuahua|Ciudad_Juarez|Cordoba|Costa_Rica|Coyhaique|El_Salvador|Guatemala|Guayaquil|Havana|Hermosillo|Jujuy|La_Paz|Lima|Managua|Matamoros|Mazatlan|Mendoza|Merida|Mexico_City|Monterrey|Montevideo|Ojinaga|Panama|Puerto_Rico|Punta_Arenas|Santiago|Santo_Domingo|Tegucigalpa|Tijuana)|Europe\/Madrid|Atlantic\/Canary|Africa\/(Ceuta|Malabo)|Pacific\/(Easter|Galapagos))$/.test(zona) ? "es" : "en";
+}
 let en = false;
-try { en = (localStorage.idioma || ((navigator.languages || [navigator.language]).map(l => l.slice(0, 2).toLowerCase()).find(l => l == "es" || l == "en") ?? "en")) == "en"; } catch {}
+try { en = idiomaDelVisitante() == "en"; } catch {}
 const di = (es, ingles) => en ? ingles : es;
 if (en) {
   document.documentElement.lang = "en"; document.title = "Conduct the band · Orquesta · Dilan Garces";

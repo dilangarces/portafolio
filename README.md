@@ -133,7 +133,7 @@ En Mac, después de preparar los archivos, `Ver el sitio.command` abre el result
 | Contacto | `src/pages/contacto.astro` |
 | Un proyecto | `src/proyectos/<nombre>/Pagina.astro` y `datos.js` |
 
-El sitio está en español (`/`) y en inglés (`/en/`), y abre en el idioma del navegador. Cada texto lleva sus dos versiones juntas, como `t("Hola", "Hi")` en las páginas o `di("Hola", "Hi")` en las escenas: al cambiar una, cambia la otra. En `datos.js`, el inglés va en `en`.
+El sitio está en español (`/`) y en inglés (`/en/`), y abre en el idioma del visitante: el que eligió en el pie; si no, español cuando está entre los idiomas del navegador o cuando el navegador solo dice inglés pero está en un país hispanohablante; en los demás casos, inglés. Cada texto lleva sus dos versiones juntas, como `t("Hola", "Hi")` en las páginas o `di("Hola", "Hi")` en las escenas: al cambiar una, cambia la otra. En `datos.js`, el inglés va en `en`.
 
 <details>
 <summary>Agregar un proyecto</summary>

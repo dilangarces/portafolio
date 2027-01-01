@@ -15,11 +15,21 @@ const persona = { "@context": "https://schema.org", "@type": "Person", name: "Di
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script is:inline define:vars={{ otra, lengua: en ? "en" : "es" }}>
-    // Idioma: el que la persona eligió o, si no, el primero de su navegador entre español e inglés.
+    // Idioma: 1) el que la persona eligió, 2) español si está entre los idiomas de su navegador, aunque no sea el primero,
+    // 3) español si el navegador solo dice inglés (viene así de fábrica en muchos teléfonos) pero está en un país hispanohablante, 4) inglés.
+    // La misma función está en public/orquesta/juego/index.html.
     // Los buscadores no se redirigen, para que encuentren las dos versiones.
+    function idiomaDelVisitante() {
+      let elegido; try { elegido = localStorage.idioma; } catch {}
+      elegido ||= document.cookie.match(/(?:^|; )idioma=(es|en)/)?.[1];
+      if (elegido) return elegido;
+      const lista = (navigator.languages?.length ? navigator.languages : [navigator.language || ""]).map(l => l.slice(0, 2).toLowerCase());
+      if (lista.includes("es")) return "es";
+      const zona = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      return lista.every(l => l == "en" || !l) && /^(America\/(Argentina\/.+|Asuncion|Bahia_Banderas|Bogota|Buenos_Aires|Cancun|Caracas|Catamarca|Chihuahua|Ciudad_Juarez|Cordoba|Costa_Rica|Coyhaique|El_Salvador|Guatemala|Guayaquil|Havana|Hermosillo|Jujuy|La_Paz|Lima|Managua|Matamoros|Mazatlan|Mendoza|Merida|Mexico_City|Monterrey|Montevideo|Ojinaga|Panama|Puerto_Rico|Punta_Arenas|Santiago|Santo_Domingo|Tegucigalpa|Tijuana)|Europe\/Madrid|Atlantic\/Canary|Africa\/(Ceuta|Malabo)|Pacific\/(Easter|Galapagos))$/.test(zona) ? "es" : "en";
+    }
     try {
-      const pide = localStorage.idioma || ((navigator.languages || [navigator.language]).map(l => l.slice(0, 2).toLowerCase()).find(l => l == "es" || l == "en") ?? "en");
-      if (pide != lengua && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) { document.documentElement.style.visibility = "hidden"; location.replace(otra + location.search + location.hash); }
+      if (idiomaDelVisitante() != lengua && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent.replace(/cubot/i, ""))) { document.documentElement.style.visibility = "hidden"; location.replace(otra + location.search + location.hash); }
     } catch {}
   </script>
   <title>{nombreCompleto}</title>
@@ -71,6 +81,6 @@ const persona = { "@context": "https://schema.org", "@type": "Person", name: "Di
     <a href="https://www.linkedin.com/in/dilangaor" target="_blank" rel="me noopener">LinkedIn</a>
     <a class="idioma" href={otra} hreflang={en ? "es" : "en"} lang={en ? "es" : "en"} data-astro-prefetch="false">{en ? "Español" : "English"}</a>
   </footer>
-  <script is:inline>document.querySelector(".idioma").onclick = e => { try { localStorage.idioma = e.currentTarget.lang; } catch {} };</script>
+  <script is:inline>document.querySelector(".idioma").onclick = e => { const l = e.currentTarget.lang; document.cookie = `idioma=${l};path=/;max-age=31536000;SameSite=Lax;Secure`; try { localStorage.idioma = l; } catch {} };</script>
 </body>
 </html>
