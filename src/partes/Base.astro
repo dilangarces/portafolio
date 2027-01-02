@@ -35,8 +35,10 @@ const persona = { "@context": "https://schema.org", "@type": "Person", name: "Di
   <title>{nombreCompleto}</title>
   <meta name="description" content={descripcion}>
   {indexar ? <><link rel="canonical" href={url}><link rel="alternate" hreflang="es" href={abs(en ? otra : aqui)}><link rel="alternate" hreflang="en" href={abs(en ? aqui : otra)}><link rel="alternate" hreflang="x-default" href={abs(en ? aqui : otra)}></> : <meta name="robots" content="noindex">}
-  <link rel="icon" href="/icono.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/icono.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website"><meta property="og:locale" content={t("es_CO", "en_US")}>
   <meta property="og:title" content={nombreCompleto}><meta property="og:description" content={descripcion}>
   <meta property="og:url" content={url}><meta property="og:image" content="https://dilangarces.com/compartir.jpg">
