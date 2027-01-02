@@ -1,11 +1,13 @@
 /* Letra: Helvetica Neue en Mac y iPhone; Inter Tight en los demás equipos, que no la traen */
 @font-face{font-family:Saira;src:url(./letras/saira-600.woff2);font-weight:600;font-display:swap}
 @font-face{font-family:Orbitron;src:url(./letras/orbitron.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:Cormorant;src:url(./letras/cormorant.woff2);font-weight:500 600;font-display:swap}
 :root{--letra:"Neue Montreal","Helvetica Neue","Inter Tight Variable",Arial,sans-serif;--fondo:#e9ecec;--tinta:#15181b;--suave:#5b6368;--linea:#15181b2e;--alto:64px;--pie:56px;--lado:clamp(18px,2.4vw,40px)}
 [data-tema=selva]{--fondo:#071a17;--tinta:#eaf3ee;--suave:#9db5ab;--linea:#eaf3ee2e}
 [data-tema=noche]{--fondo:#050507;--tinta:#f3f1ee;--suave:#a5a4ad;--linea:#ffffff2b}
 [data-tema=hielo]{--fondo:#dfe9f0;--tinta:#0e1c2b;--suave:#44586b;--linea:#0e1c2b30}
 [data-tema=teatro]{--fondo:#1c0d0a;--tinta:#fbeede;--suave:#cba993;--linea:#fbeede2b}
+[data-tema=carta]{--fondo:#fff;--tinta:#243c33;--suave:#5d6b64;--linea:#243c332e}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{font:500 17px/1.5 var(--letra);background:var(--fondo);color:var(--tinta);-webkit-font-smoothing:antialiased;overflow-x:clip}

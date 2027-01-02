@@ -1,0 +1,29 @@
+---
+import "./estilo.css";
+import Datos from "../../partes/Datos.astro";
+import { idioma } from "../../idioma.js";
+const { en, t } = idioma(Astro), l = en ? "en" : "es", web = "https://cateringpro.co";
+import mesa from "./medios/mesa.webp?url";
+const M = import.meta.glob("./medios/*.webp", { eager: true, query: "?url", import: "default" }), foto = n => M[`./medios/${n}-${l}.webp`];
+const PAGINAS = [["gastronomia", "Gastronomía", "Food", 3988], ["galeria", "Galería", "Gallery", 2563], ["nosotros", "Nosotros", "About us", 3482], ["contacto", "Contacto", "Contact", en ? 2169 : 2147]];
+---
+<section class="servida portada">
+  <div class="esc">
+    <div class="pantalla pc"><img src={foto("pc")} alt={t("Inicio de la web de Catering Pro en un computador", "Catering Pro home page on a computer")} width="1800" height="7120"></div>
+    <div class="pantalla movil"><img src={foto("movil")} alt={t("Inicio de la web de Catering Pro en un celular", "Catering Pro home page on a phone")} width="780" height={en ? 12006 : 11968}></div>
+    <img class="mesa" src={mesa} alt="" width="1400" height="1050" fetchpriority="high">
+    <h1>Catering Pro</h1>
+    <p class="lema">{t("En una web de comida, la comida va primero.", "On a food website, the food comes first.")}</p>
+    <div class="cierre"><p>{t("La misma web en computador y en celular, en español y en inglés.", "The same website on computer and phone, in Spanish and English.")}</p><a class="boton" href={web} target="_blank" rel="noopener">{t("Visitar cateringpro.co", "Visit cateringpro.co")}</a></div>
+  </div>
+</section>
+<section class="info">
+  <div class="resumen"><h2>{t("Hice la web de una empresa de catering en Bogotá, desde el diseño hasta el formulario que recibe las solicitudes.", "I built the website of a catering company in Bogotá, from the design to the form that receives its requests.")}</h2>
+    <Datos datos={{ [t("Mi papel", "My role")]: t("Diseño, estructura y programación", "Design, structure and programming"), [t("Hecho con", "Made with")]: t("HTML, CSS, JavaScript y Cloudflare Workers", "HTML, CSS, JavaScript and Cloudflare Workers"), [t("Sitio", "Website")]: `<a href="${web}" target="_blank" rel="noopener">cateringpro.co</a>`, [t("Código", "Code")]: `<a href="https://github.com/dilangarces/catering-pro" target="_blank" rel="noopener">GitHub</a>` }} /></div>
+  <h2 class="oculto">{t("Las demás páginas", "The other pages")}</h2>
+  <div class="paginas">{PAGINAS.map(([r, es, ingles, alto]) => <a href={`${web}/${r}`} target="_blank" rel="noopener"><img src={foto(r)} alt="" width="1200" height={alto} loading="lazy"><strong>{t(es, ingles)}</strong></a>)}</div>
+  <div class="cap"><h3>{t("Las fotos", "The photos")}</h3><p>{t("Cada foto está guardada en varios tamaños. El navegador descarga solo el que necesita la pantalla.", "Each photo is stored in several sizes. The browser downloads only the one the screen needs.")}</p></div>
+  <div class="cap"><h3>{t("Los idiomas", "The languages")}</h3><p>{t("Cada página lleva sus textos en español y en inglés, así que el idioma cambia al instante, sin volver a cargar.", "Each page carries its text in Spanish and English, so the language switches instantly, without reloading.")}</p></div>
+  <div class="cap"><h3>{t("Las solicitudes", "The requests")}</h3><div><p>{t("El formulario guarda cada solicitud y la envía por correo a la empresa. Si el correo falla, lo vuelve a intentar cada hora. Quien prefiere WhatsApp encuentra el mensaje ya escrito.", "The form saves each request and emails it to the company. If the email fails, it tries again every hour. Anyone who prefers WhatsApp finds the message already written.")}</p><p>{t("La base borra sola cada solicitud antes de que cumpla 12 meses, como promete la política de datos.", "The database deletes each request on its own before it turns 12 months old, as the data policy promises.")}</p></div></div>
+</section>
+<script>import "./escena.js";</script>

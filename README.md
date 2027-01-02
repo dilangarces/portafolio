@@ -141,7 +141,7 @@ El sitio está en español (`/`) y en inglés (`/en/`), y abre en el idioma del 
 
 Cada proyecto tiene su carpeta en `src/proyectos/`, con su página, su estilo, su escena y sus `medios/`. Para agregar uno, copia una carpeta, inclúyela en `src/proyectos/index.js` y crea su archivo en `src/pages/` y en `src/pages/en/`.
 
-Una web publicada no necesita página. Copia `src/proyectos/catering-pro/`, cambia las capturas y los datos, e inclúyela en `src/proyectos/index.js`. Su pieza abre la dirección que está en `url`.
+Una web publicada puede ir sin página propia: si sus datos llevan `url`, su pieza abre esa dirección.
 
 </details>
 
