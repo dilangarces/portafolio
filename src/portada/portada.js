@@ -40,18 +40,19 @@ function montaGaleria() {
     const u = Math.min(H / 760, 1.3) * (innerWidth < 720 ? .72 : 1);
     alto = H * (innerWidth < 820 ? .18 : .115); comba = Math.min(H * .075, innerWidth * .05); tira = 46 * u; // lo que se ve del brazo
     trazo.setAttribute("d", `M0 ${alto}Q${innerWidth / 2} ${alto + comba * 2} ${innerWidth} ${alto}`);
+    const aire = 135 * u, talla = innerWidth < 720 ? u : u * .9; // separación entre proyectos y su tamaño
     let cx = innerWidth * (innerWidth < 720 ? .1 : .12);
     for (const o of piezas) {
-      const k = Math.min(u, innerWidth * .8 / o.ancho); // en celular cabe entera, con aire a los lados
+      const k = Math.min(talla, innerWidth * .8 / o.ancho); // en celular cabe entera, con aire a los lados
       o.w = o.ancho * k; o.h = o.alto * k; o.base = cx + o.w / 2;
       o.el.style.width = o.w + "px"; o.el.style.height = o.h + "px";
-      o.el.style.fontSize = 16 * u + "px"; o.brazo.style.setProperty("--s", Math.max(.55, u)); 
-      cx += o.w + 90 * u;
+      o.el.style.fontSize = 16 * u + "px"; o.brazo.style.setProperty("--s", Math.max(.55, talla)); 
+      cx += o.w + aire;
     }
     fin.w = final.offsetWidth; fin.base = cx + 40 + fin.w / 2;
     // una vuelta: hasta el mensaje final más el mismo aire; nunca tan corta que algo deba verse dos veces a la vez
     const primero = piezas[0].base - piezas[0].w / 2, ancho = Math.max(...todos.map(o => o.w));
-    P = Math.round(Math.max(cx + 40 + fin.w + Math.max(0, 40 + 90 * u - primero), innerWidth + ancho + 120));
+    P = Math.round(Math.max(cx + 40 + fin.w + Math.max(0, 40 + aire - primero), innerWidth + ancho + 120));
     mundo.style.width = P * VUELTAS + "px";
     todos.forEach(o => { o.k = null; });
   }
@@ -61,8 +62,8 @@ function montaGaleria() {
     o.k = k; o.x = o.base + k * P; o.el.style.left = o.x - o.w / 2 + "px";
   });
   // salta a la misma posición en otra vuelta, con todo lo que esté en curso
-  const mueveVuelta = d => { pista.scrollLeft += d; antes += d; if (meta != null) meta += d; if (agarre) agarre.s += d; };
-  let agarre = null, movio = 0;
+  const mueveVuelta = d => { pista.scrollLeft += d; antes += d; if (meta != null) meta += d; if (agarre) agarre.s += d; if (dedo) dedo.s += d; };
+  let agarre = null, dedo = null, movio = 0;
   mide();
   pista.scrollLeft = medio() + resto(+(guarda("x") || 0)); x = antes = pista.scrollLeft; coloca();
   const redimensiona = () => { const parte = resto(x) / P; mide(); meta = null; pista.scrollLeft = medio() + parte * P; x = antes = pista.scrollLeft; coloca(); };
@@ -83,6 +84,16 @@ function montaGaleria() {
   const suelta = () => { if (agarre && movio > 5) meta = pista.scrollLeft + vel * 14; agarre = null; pista.classList.remove("arrastra"); };
   addEventListener("pointermove", mueve); addEventListener("pointerup", suelta); addEventListener("resize", redimensiona);
   for (const t of ["touchstart", "touchend", "touchcancel"]) pista.addEventListener(t, e => { dedos = e.touches.length; if (dedos) meta = null; }, { passive: true });
+  // Con el dedo, hacia los lados desplaza el navegador; hacia arriba o abajo se recorre igual, como con la rueda
+  pista.addEventListener("touchstart", e => { const t = e.touches[0]; dedo = e.touches.length == 1 ? { x: t.clientX, y: t.clientY, s: pista.scrollLeft, vertical: null } : null; }, { passive: true });
+  pista.addEventListener("touchmove", e => {
+    if (!dedo) return;
+    const t = e.touches[0], dx = t.clientX - dedo.x, dy = t.clientY - dedo.y;
+    if (dedo.vertical == null && Math.hypot(dx, dy) > 8) { dedo.vertical = Math.abs(dy) > Math.abs(dx); dedo.y = t.clientY; dedo.s = pista.scrollLeft; }
+    if (dedo.vertical) { movio = 99; pista.scrollLeft = dedo.s - (t.clientY - dedo.y) * 1.15; }
+  }, { passive: true });
+  pista.addEventListener("touchend", () => { if (dedo?.vertical && Math.abs(vel) > 1) meta = pista.scrollLeft + vel * 10; dedo = null; });
+  pista.addEventListener("touchcancel", () => { dedo = null; });
   pista.addEventListener("click", e => { if (movio > 5) { e.preventDefault(); e.stopPropagation(); } }, true);
   pista.addEventListener("dragstart", e => e.preventDefault());
   const centra = i => { meta = piezas[i].x - innerWidth / 2; };
