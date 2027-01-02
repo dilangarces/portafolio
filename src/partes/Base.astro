@@ -7,7 +7,7 @@ const { titulo, descripcion, vista, tema = "papel", escena = false, carga = fals
 const { en, t, ruta, aqui, otra } = idioma(Astro), abs = r => new URL(r, Astro.site).href;
 const url = abs(aqui), enlace = r => aqui == ruta(r) ? "page" : undefined, carrera = t("Ingeniería en Multimedia", "Multimedia Engineering");
 const nombreCompleto = titulo ? `${titulo} · Dilan Garces` : `Dilan Garces, ${carrera}`;
-const persona = { "@context": "https://schema.org", "@type": "Person", name: "Dilan Garces", url: "https://dilangarces.com/", email: "mailto:hola@dilangarces.com", address: { "@type": "PostalAddress", addressLocality: "Bogotá", addressCountry: "CO" }, sameAs: ["https://github.com/dilangarces", "https://www.linkedin.com/in/dilangaor"] };
+const persona = { "@context": "https://schema.org", "@type": "Person", name: "Dilan Garces", url: "https://dilangarces.com/", email: "mailto:hola@dilangarces.com", address: { "@type": "PostalAddress", addressLocality: "Bogotá", addressCountry: "CO" }, sameAs: ["https://github.com/dilangarces", "https://www.linkedin.com/in/dilangarces"] };
 ---
 <!doctype html>
 <html lang={en ? "en" : "es"}>
@@ -80,7 +80,7 @@ const persona = { "@context": "https://schema.org", "@type": "Person", name: "Di
   <footer id="pie">
     <a href="mailto:hola@dilangarces.com"><span class="ancho">hola@dilangarces.com</span><span class="corto">{t("Correo", "Email")}</span></a>
     <a href="https://github.com/dilangarces" target="_blank" rel="me noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/dilangaor" target="_blank" rel="me noopener">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/dilangarces" target="_blank" rel="me noopener">LinkedIn</a>
     <a class="idioma" href={otra} hreflang={en ? "es" : "en"} lang={en ? "es" : "en"} data-astro-prefetch="false">{en ? "Español" : "English"}</a>
   </footer>
   <script is:inline>document.querySelector(".idioma").onclick = e => { const l = e.currentTarget.lang; document.cookie = `idioma=${l};path=/;max-age=31536000;SameSite=Lax;Secure`; try { localStorage.idioma = l; } catch {} };</script>
