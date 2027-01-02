@@ -2,7 +2,8 @@
 // Marco de la página de un proyecto: el contenido y, al final, el siguiente colgado del riel.
 import Base from "./Base.astro";
 import { idioma } from "../idioma.js";
-const { t, ruta, proyectos } = idioma(Astro), i = proyectos.findIndex(x => x.id == Astro.props.p.id), p = proyectos[i], s = proyectos[(i + 1) % proyectos.length];
+const { t, ruta, proyectos: todos } = idioma(Astro), proyectos = todos.filter(x => !x.url), // las webs no tienen página
+  i = proyectos.findIndex(x => x.id == Astro.props.p.id), p = proyectos[i], s = proyectos[(i + 1) % proyectos.length];
 ---
 <Base titulo={p.nombre} descripcion={p.resumen} vista={p.id} tema={p.tema} escena>
   <article class={`proyecto ${p.id}`}>

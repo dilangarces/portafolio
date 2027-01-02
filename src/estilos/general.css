@@ -51,6 +51,9 @@ html:not(.js) #carga,.cargado #carga{display:none}
 .cuerpo{position:absolute;inset:0;display:block;background:#0d0f10;transition:box-shadow .3s;box-shadow:0 1px 2px #0002,0 16px 32px -14px #15181b4d}
 .pieza:hover .cuerpo{box-shadow:0 2px 4px #0002,0 34px 54px -20px #15181b73}
 .cuerpo img,.cuerpo video,.cuerpo canvas{width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* webs: la captura de la página completa se recorre al pasar el cursor; debajo, la del inicio mientras llega */
+.cuerpo .larga{object-position:50% 0;background-size:cover;transition:object-position 1s ease-out}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.pieza:is(:hover,:focus-visible) .larga{object-position:50% 100%;transition:object-position 9s .25s cubic-bezier(.35,0,.5,1)}}
 /* soporte: un brazo de aluminio que sale de detrás de la pieza y un carro que abraza el riel. --s es la escala */
 .soporte{--s:1;position:absolute;left:50%;top:0;z-index:-1;width:calc(96px*var(--s));height:80px;margin-left:calc(-48px*var(--s));background:linear-gradient(#15181b40 10px,#0000 26px),linear-gradient(90deg,#868d91,#eceff0 1.5%,#abb2b6 4%,#bcc3c6 50%,#a2a9ad 96%,#dfe3e4 98.5%,#7a8185);box-shadow:0 10px 20px -4px #15181b66}
 .soporte b{position:absolute;left:calc(-9px*var(--s));right:calc(-9px*var(--s));top:calc(-10px*var(--s));height:calc(20px*var(--s));border-radius:calc(5px*var(--s));background:linear-gradient(#f4f6f7,#cdd3d6 12%,#b3babe 60%,#889094 92%,#6f777b);box-shadow:0 0 0 .5px #15181b40,0 3px 5px #15181b4d,0 9px 14px -3px #15181b4d}
@@ -71,6 +74,7 @@ html:not([data-modo=galeria]) .galeria,[data-modo=galeria] .lista,html:not(.js) 
 .fila{display:grid;grid-template-columns:60px 1.1fr 1.5fr 1.7fr;gap:20px;align-items:center;min-height:82px;border-bottom:1px solid var(--linea);text-decoration:none;color:var(--suave);transition:color .2s,padding .25s}
 .fila.cab{min-height:40px;font-size:15px}.fila strong{font-weight:500;font-size:clamp(26px,2.7vw,40px);letter-spacing:-.03em;color:var(--tinta)}
 a.fila:hover{color:var(--tinta);padding-left:14px}.fila>img{display:none}
+.sale{width:.5em;height:.5em;margin-left:.28em;vertical-align:.12em;fill:none;stroke:var(--suave);stroke-width:1.8}
 .flota{position:fixed;left:0;top:0;width:360px;height:225px;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .2s;z-index:12;box-shadow:0 24px 50px -16px #0007}.flota.on{opacity:1}
 
 /* botón de sonido */

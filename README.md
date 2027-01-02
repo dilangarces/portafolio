@@ -2,7 +2,7 @@
 
 > Programo, diseño y aprendo lo que cada proyecto necesita.
 
-Código de mi portafolio. Reúne cuatro proyectos de Ingeniería en Multimedia, y cada uno se cuenta con su propia escena.
+Código de mi portafolio. Reúne cuatro proyectos de Ingeniería en Multimedia, y cada uno se cuenta con su propia escena. También muestra las webs que he publicado.
 
 ![Portada: los proyectos cuelgan de un riel](docs/inicio.webp)
 
@@ -34,6 +34,7 @@ Código de mi portafolio. Reúne cuatro proyectos de Ingeniería en Multimedia, 
 | Feelsong | El tablero y toda la parte visual | Python, scikit-learn, Canvas |
 | Rockey | Dirección del equipo, voz, física y unión de los sistemas | TypeScript, Babylon.js, cannon-es, Vosk |
 | Orquesta | Coordinación, escenario e interacciones | Unity, Maya |
+| [Catering Pro](https://cateringpro.co) | Diseño, estructura y programación | HTML, CSS, JavaScript, Cloudflare Workers |
 
 ## Proceso
 
@@ -139,6 +140,8 @@ El sitio está en español (`/`) y en inglés (`/en/`), y abre en el idioma del 
 <summary>Agregar un proyecto</summary>
 
 Cada proyecto tiene su carpeta en `src/proyectos/`, con su página, su estilo, su escena y sus `medios/`. Para agregar uno, copia una carpeta, inclúyela en `src/proyectos/index.js` y crea su archivo en `src/pages/` y en `src/pages/en/`.
+
+Una web publicada no necesita página. Copia `src/proyectos/catering-pro/`, cambia las capturas y los datos, e inclúyela en `src/proyectos/index.js`. Su pieza abre la dirección que está en `url`.
 
 </details>
 
